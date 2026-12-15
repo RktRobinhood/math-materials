@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Maths Extended Essay · Math Materials</title>
+<script>
+try{const saved=localStorage.getItem("maths-ee-theme");if(saved==="light"||saved==="dark")document.documentElement.dataset.theme=saved;}catch{}
+</script>
 <style>
-:root{color-scheme:light dark;--bg:#f6f7f4;--paper:#fff;--ink:#17251f;--muted:#465b50;--line:#ccd7d1;--accent:#176553;--soft:#e5f2ea;--hero:#132f29;--hero-ink:#f7fffa;--mint:#9ce4bf;--board:#e6f2eb;--grid:#bed9c9}
-@media(prefers-color-scheme:dark){:root{--bg:#101c18;--paper:#182923;--ink:#eef9f3;--muted:#b7cec3;--line:#435e52;--accent:#a1e8c2;--soft:#233d32;--hero:#17372e;--board:#1e3b30;--grid:#456b5a}}
+:root{color-scheme:light;--bg:#f6f7f4;--paper:#fff;--ink:#17251f;--muted:#465b50;--line:#ccd7d1;--accent:#176553;--soft:#e5f2ea;--hero:#132f29;--hero-ink:#f7fffa;--mint:#9ce4bf;--board:#e6f2eb;--grid:#bed9c9}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#101c18;--paper:#182923;--ink:#eef9f3;--muted:#b7cec3;--line:#435e52;--accent:#a1e8c2;--soft:#233d32;--hero:#17372e;--board:#1e3b30;--grid:#456b5a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101c18;--paper:#182923;--ink:#eef9f3;--muted:#b7cec3;--line:#435e52;--accent:#a1e8c2;--soft:#233d32;--hero:#17372e;--board:#1e3b30;--grid:#456b5a}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}
 h1,h2,h3,p{margin:0 0 .65rem}
@@ -19,7 +23,7 @@ a{color:var(--accent);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{width:min(100% - 2rem,1200px);margin-inline:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.6rem;font-weight:650}
-.top small{color:var(--muted);text-align:right}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);z-index:3;padding:.5rem}
+.top small{color:var(--muted);text-align:right;margin-left:auto}.theme-control{display:inline-flex;align-items:center;gap:.38rem;color:var(--muted);font-size:.87rem}.theme-control select{min-height:40px;font:inherit;font-weight:650;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);color:var(--ink);padding:.36rem .45rem}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);z-index:3;padding:.5rem}
 .hero{background:var(--hero);color:var(--hero-ink);padding:clamp(1.35rem,4vw,3.3rem);border-radius:1.2rem;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:2rem}
 .hero p{max-width:39ch;font-size:clamp(1rem,1.9vw,1.24rem);color:#d6eae0}.kicker{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:.65rem;color:var(--accent)}
 .hero .kicker,.hero a{color:var(--mint)}.hero figure{margin:0;max-width:480px;width:100%;justify-self:end}
@@ -58,7 +62,7 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
 </head>
 <body>
 <a class="skip" href="#content">Skip to the guide</a>
-<header class="wrap top"><a href="../../../#extended-essay">← Math Materials</a><small>IB Diploma Programme · Extended Essay</small></header>
+<header class="wrap top"><a href="../../../#extended-essay">← Math Materials</a><small>IB Diploma Programme · Extended Essay</small><label class="theme-control" id="theme-control" hidden>Theme <select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
 <main class="wrap" id="content">
 <div class="hero">
   <div><span class="kicker">Start here · SL and HL</span><h1>What can I write about in Maths?</h1><p>Start with a problem you’re curious about. Choose mathematics you can explain, then use it to make and test a claim.</p><p><strong>You don’t need HL mathematics to write a Maths EE.</strong></p></div>
@@ -125,9 +129,9 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
   <p class="actions"><a class="button" id="reflection-open" target="_blank" rel="noopener">Open this student’s reflection ↗</a><a class="button" id="reflection-download" download>Download reflection</a></p>
 </div>
 <details><summary>All three sets of PDF links</summary><ul>
-<li>Antarctica: <a href="../EE_mathe_example01_en.pdf">essay</a> · <a href="../EE_mathe_example01_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF01_en.pdf">reflection</a></li>
-<li>Infinity: <a href="../EE_mathe_example02_en.pdf">essay</a> · <a href="../EE_mathe_example02_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF02_en.pdf">reflection</a></li>
-<li>Roof drainage: <a href="../EE_mathe_example03_en.pdf">essay</a> · <a href="../EE_mathe_example03_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF03_en.pdf">reflection</a></li>
+<li>Antarctica: <a href="./documents/EE_mathe_example01_en.pdf">essay</a> · <a href="./documents/EE_mathe_example01_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF01_en.pdf">reflection</a></li>
+<li>Infinity: <a href="./documents/EE_mathe_example02_en.pdf">essay</a> · <a href="./documents/EE_mathe_example02_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF02_en.pdf">reflection</a></li>
+<li>Roof drainage: <a href="./documents/EE_mathe_example03_en.pdf">essay</a> · <a href="./documents/EE_mathe_example03_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF03_en.pdf">reflection</a></li>
 </ul></details>
 </section>
 <section class="panel" id="grades" aria-labelledby="grades-title">
@@ -165,7 +169,7 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
 </tbody></table></div>
 <p>Maths counts: 458 A, 1,304 B, 1,454 C, 318 D, 6 E and 23 with no grade. Percentages use graded essays only, rounded to one decimal; combined shares are calculated before rounding.</p></details>
 <div class="callout"><h3>What the table cannot tell you</h3><p>This is one session under the pre-2027 criteria. The bulletin does not split EE results by SL/HL or AA/AI; the students who choose Maths may differ from those who choose other subjects. It does not show that Maths is easier or predict your grade.</p></div>
-<p><a href="../dpcp-final-statistical-bulletin-may-2026_en.pdf#page=14">Source: IB May 2026 final statistical bulletin, “DP extended essay”</a>.</p>
+<p><a href="./documents/dpcp-final-statistical-bulletin-may-2026_en.pdf#page=14">Source: IB May 2026 final statistical bulletin, “DP extended essay”</a>.</p>
 </section>
 <section class="panel" id="try" aria-labelledby="try-title">
 <span class="kicker">05 · Classroom activity</span><h2 id="try-title">Find your starting point.</h2>
@@ -198,12 +202,24 @@ End by asking me to state, in my own words: my tentative research question, the 
 </ol>
 <div class="callout"><h3>Reflect on decisions, not just effort.</h3><p>Before each supervisor conversation, note a decision, the evidence behind it and what you changed. In the final reflection, explain what you now do differently and where you could transfer that learning.</p></div>
 <p>The supplied <strong>Reflection and progress form</strong> is for May/November 2027 onward. It records three formal sessions, ending with the viva voce. After that, write a reflective statement of no more than 500 words. Download the form and open it in a PDF reader that supports filling PDF forms.</p>
-<p class="actions"><a class="button" href="../ee%20reflection%20form.pdf" download>Download blank reflection form</a><a class="button" href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Maths EE subject guidance ↗</a></p>
+<p class="actions"><a class="button" href="./documents/ee%20reflection%20form.pdf" download>Download blank reflection form</a><a class="button" href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Maths EE subject guidance ↗</a></p>
 </section>
 </main>
 <footer class="wrap">Math Materials · IB source documents are credited to the International Baccalaureate. This teaching guide is not an IB publication.</footer>
 <script>
 (() => {
+  const selector = document.querySelector('#theme-choice');
+  selector.value = document.documentElement.dataset.theme || 'system';
+  document.querySelector('#theme-control').hidden = false;
+  selector.addEventListener('change', () => {
+    const choice = selector.value;
+    if (choice === 'light' || choice === 'dark') document.documentElement.dataset.theme = choice;
+    else delete document.documentElement.dataset.theme;
+    try {
+      if (choice === 'system') localStorage.removeItem('maths-ee-theme');
+      else localStorage.setItem('maths-ee-theme', choice);
+    } catch {}
+  });
   const nav = document.querySelector('.tabs');
   const tabs = Array.from(nav.querySelectorAll('a'));
   const panels = tabs.map(tab => document.querySelector(tab.getAttribute('href')));
@@ -215,9 +231,9 @@ End by asking me to state, in my own words: my tentative research question, the 
     selected = index;
     const n = String(index + 1).padStart(2,'0');
     const file = {
-      essay: '../EE_mathe_example' + n + '_en.pdf',
-      feedback: '../EE_mathe_example' + n + '_assessed_en.pdf',
-      reflection: '../EE_mathe_RPF' + n + '_en.pdf'
+      essay: './documents/EE_mathe_example' + n + '_en.pdf',
+      feedback: './documents/EE_mathe_example' + n + '_assessed_en.pdf',
+      reflection: './documents/EE_mathe_RPF' + n + '_en.pdf'
     };
     document.querySelector('#comparison-heading').textContent = labels[index];
     document.querySelectorAll('[data-example]').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.example) === index)));
