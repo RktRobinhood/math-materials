@@ -58,6 +58,35 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
 @media(max-width:750px){.hero{grid-template-columns:1fr;gap:.8rem}.hero figure{max-width:360px;justify-self:start}.cols{grid-template-columns:1fr}.doc-grid{grid-template-columns:1fr}.phone-switch:not([hidden]){display:flex}.doc-grid[data-phone=essay] .pane[data-kind=feedback],.doc-grid[data-phone=feedback] .pane[data-kind=essay]{display:none}.tabs{position:static!important}.panel{scroll-margin-top:1rem}}
 @media(max-width:420px){.wrap{width:calc(100% - 1.2rem)}.hero{padding:1.2rem}.top small{display:none}.tabs a{font-size:.87rem;padding:.45rem .55rem}.graph{grid-template-columns:6rem minmax(0,1fr) 3.1rem;gap:.45rem;font-size:.85rem}}
 @media print{.top,.tabs,.switches,.actions,iframe,footer{display:none!important}.panel[hidden]{display:block!important}.hero{color:#000;background:#fff;border:1px solid #aaa}.hero .kicker,.hero p{color:#000}.panel{break-inside:avoid}.hero figure{display:none}}
+/* Paper chapters: the fold separates sections without changing navigation. */
+:root{--field:#e9eee7;--field-ink:#1b3329;--field-copy:#40574b;--field-label:#2c6652;--paper-stage:#d5e4d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--field:#192e25;--field-ink:#f1f8f2;--field-copy:#bed5c8;--field-label:#a9dfc4;--paper-stage:#294837}}
+:root[data-theme="dark"]{--field:#192e25;--field-ink:#f1f8f2;--field-copy:#bed5c8;--field-label:#a9dfc4;--paper-stage:#294837}
+.hero{position:relative;background:var(--field);color:var(--field-ink);border:1px solid var(--line);border-radius:.3rem;grid-template-columns:1.08fr 1fr;min-height:clamp(300px,44vw,455px);padding:clamp(1.4rem,4vw,3.1rem);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;bottom:0;width:42%;height:2px;background:var(--accent);opacity:.55}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6.15vw,5.6rem);letter-spacing:-.057em;max-width:13ch}
+.hero p{color:var(--field-copy);max-width:41ch}.hero .kicker{color:var(--field-label)}
+.paper-stage{position:relative;min-width:0;min-height:270px;isolation:isolate;background:radial-gradient(ellipse at 55% 56%,var(--paper-stage),transparent 69%)}
+.paper-coordinate{position:absolute;right:0;top:3%;display:flex;align-items:center;gap:.46rem;color:var(--field-label);font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.15em}
+.paper-coordinate i{width:24px;height:1px;background:currentColor;opacity:.45}
+.paper-fallback,.paper-stage .paper-canvas{position:absolute;inset:0;width:100%;height:100%}.paper-fallback{overflow:visible}
+.paper-stage.has-canvas .paper-fallback{opacity:0}.paper-canvas canvas{display:block;width:100%;height:100%}
+.chapter-rail{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) 68px;gap:.75rem;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);margin-top:.45rem}
+.chapter-count{display:none;gap:.26rem;align-items:baseline;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.chapter-rail.js-chapters .chapter-count{display:flex}.chapter-count strong{font-size:1.42rem;color:var(--accent);font-weight:700}.chapter-count span{font-size:.78rem}
+nav.tabs{position:static;border:0;padding:.48rem 0;display:flex;flex-wrap:wrap;gap:.25rem;background:transparent}
+.tabs a{border:0;background:transparent;border-radius:0;padding:.64rem .64rem;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap}.tabs a[aria-selected=true]{background:transparent;border-bottom-color:var(--accent);color:var(--accent)}
+.rail-canvas{height:47px;width:68px}
+.panel{padding-top:clamp(1.7rem,4vw,3rem);padding-bottom:1.55rem;scroll-margin-top:6rem}
+.panel.is-turning{animation:paper-in .36s cubic-bezier(.22,.8,.28,1) both}@keyframes paper-in{from{opacity:.76;transform:translateY(7px)}to{opacity:1;transform:none}}
+.panel h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.043em}
+.cols{gap:1rem 1.4rem}.card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:1rem .05rem}.callout{border-left:3px solid var(--accent);border-radius:0;background:var(--soft)}
+.class-figure{display:grid;grid-template-columns:minmax(0,1fr) 1fr;align-items:center;gap:1.25rem;margin:1rem 0;padding:1rem;border:1px solid var(--line);background:var(--paper)}
+.class-figure figure{margin:0}.class-figure svg{display:block;width:100%;height:auto}.class-figure figcaption{color:var(--muted);font-size:.82rem;margin-top:.5rem}
+.chapter-step{display:flex;justify-content:space-between;gap:.65rem;padding:.9rem 0 1.4rem;border-top:1px solid var(--line)}.chapter-step a:last-child{margin-left:auto}
+@media(max-width:750px){.hero{min-height:0;grid-template-columns:1fr;gap:.55rem}.paper-stage{min-height:165px;max-width:370px;width:100%;justify-self:center}.chapter-rail{grid-template-columns:1fr;gap:0}.chapter-rail.js-chapters .chapter-count,.rail-canvas{display:none}.tabs a{min-height:39px;padding:.45rem .55rem}.class-figure{grid-template-columns:1fr}.panel{scroll-margin-top:8rem}}
+@media(max-width:390px){.tabs a{font-size:.82rem;padding:.35rem .41rem}.paper-stage{min-height:140px}.paper-coordinate{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){.panel.is-turning{animation:none}}
+@media print{.chapter-rail,.chapter-step,.paper-stage{display:none!important}.hero{min-height:0}.panel{animation:none!important}}
 </style>
 </head>
 <body>
@@ -66,7 +95,32 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
 <main class="wrap" id="content">
 <div class="hero">
   <div><span class="kicker">Start here · SL and HL</span><h1>What can I write about in Maths?</h1><p>Start with a problem you’re curious about. Choose mathematics you can explain, then use it to make and test a claim.</p><p><strong>You don’t need HL mathematics to write a Maths EE.</strong></p></div>
-  <figure>
+  <div class="paper-stage" id="paper-stage" aria-hidden="true">
+    <span class="paper-coordinate">FIELD NOTES <i></i> A–F</span>
+    <svg class="paper-fallback" viewBox="0 0 440 340" focusable="false">
+      <path d="M58 223 256 276 390 223 201 169Z" fill="#193b30" opacity=".14"/>
+      <path d="M43 189 162 68 231 205 108 250Z" fill="#c1d9cd"/>
+      <path d="M162 68 270 99 231 205Z" fill="#f6f2df"/>
+      <path d="M231 205 270 99 406 153 340 271Z" fill="#84b4a2"/>
+      <path d="M231 205 340 271 268 294 108 250Z" fill="#447766"/>
+      <path d="M43 189 162 68 270 99 406 153 340 271 268 294 108 250Z M162 68 231 205 270 99 M231 205 340 271 M231 205 108 250" fill="none" stroke="#254b3d" stroke-opacity=".42" stroke-width="1.4"/>
+    </svg>
+    <div id="paper-hero-canvas" class="paper-canvas"></div>
+  </div>
+</div>
+<div class="chapter-rail"><div class="chapter-count" aria-hidden="true"><strong id="chapter-number">01</strong><span>/ 06</span></div><nav class="tabs" aria-label="Guide sections">
+<a href="#start">Overview</a><a href="#topics">Topics &amp; titles</a><a href="#examples">Exemplars</a><a href="#grades">Global grades</a><a href="#try">Try it</a><a href="#reflect">Reflection</a>
+</nav><div id="paper-rail-canvas" class="paper-canvas rail-canvas" aria-hidden="true"></div></div>
+<section class="panel" id="start" aria-labelledby="start-title">
+<span class="kicker">01 · The decision</span><h2 id="start-title">The same criteria, not the same maths.</h2>
+<p class="intro">We see more HL students take on a Maths EE at our school. That’s a local pattern, not an IB requirement. A strong SL investigation can take maths you already know and use it somewhere unfamiliar. It makes a focused argument, explains why the method works, and tests where the result stops being useful.</p>
+<div class="cols">
+  <article class="card"><span class="tag">01 · Ask</span><h3>What do you want to find out?</h3><p>Turn a broad interest into a question you can answer by comparing, predicting, optimizing or proving something.</p></article>
+  <article class="card"><span class="tag">02 · Explain</span><h3>Could you teach your method?</h3><p>Use a small worked example. Define your variables, show the steps and justify decisions. A complicated formula by itself tells the reader very little.</p></article>
+  <article class="card"><span class="tag">03 · Test</span><h3>Where does your result stop working?</h3><p>Check a second case, change an assumption or test a prediction on new data. Tell the reader how much confidence to put in your answer.</p></article>
+</div>
+<div class="callout"><h3>How a Maths EE differs from class maths</h3><p>In AA SL we often start with a defined problem and decide how to solve it. In the EE you also define the problem: choose a useful representation, make assumptions, test a method and explain what your result means. A Maths EE is not a longer IA: it needs its own research question, sources and sustained line of argument.</p></div>
+<div class="class-figure">  <figure>
     <svg viewBox="0 0 408 240" role="img" aria-label="Two simple models make different predictions on the same data. A vertical line at the right marks where the models can be tested.">
       <rect x="2" y="2" width="404" height="236" rx="16" fill="#1c3d33" stroke="#5aa086"/>
       <path d="M35 63H372M35 100H372M35 137H372M35 174H372M100 37V195M165 37V195M230 37V195M295 37V195M360 37V195" stroke="#365d4d"/>
@@ -78,21 +132,7 @@ td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;
       <g font-family="system-ui,sans-serif" font-weight="600" font-size="12" fill="#d9f3e5"><text x="37" y="25">The same data, two possible models</text><text x="300" y="216">Test here</text></g>
     </svg>
     <figcaption>It’s not enough to fit a curve. Ask where it fails.</figcaption>
-  </figure>
-</div>
-<nav class="tabs" aria-label="Guide sections">
-<a href="#start">Overview</a><a href="#topics">Topics &amp; titles</a><a href="#examples">Exemplars</a><a href="#grades">Global grades</a><a href="#try">Try it</a><a href="#reflect">Reflection</a>
-</nav>
-<section class="panel" id="start" aria-labelledby="start-title">
-<span class="kicker">01 · The decision</span><h2 id="start-title">The same criteria, not the same maths.</h2>
-<p class="intro">We see more HL students take on a Maths EE at our school. That’s a local pattern, not an IB requirement. A strong SL investigation can take maths you already know and use it somewhere unfamiliar. It makes a focused argument, explains why the method works, and tests where the result stops being useful.</p>
-<div class="cols">
-  <article class="card"><span class="tag">01 · Ask</span><h3>What do you want to find out?</h3><p>Turn a broad interest into a question you can answer by comparing, predicting, optimizing or proving something.</p></article>
-  <article class="card"><span class="tag">02 · Explain</span><h3>Could you teach your method?</h3><p>Use a small worked example. Define your variables, show the steps and justify decisions. A complicated formula by itself tells the reader very little.</p></article>
-  <article class="card"><span class="tag">03 · Test</span><h3>Where does your result stop working?</h3><p>Check a second case, change an assumption or test a prediction on new data. Tell the reader how much confidence to put in your answer.</p></article>
-</div>
-<div class="callout"><h3>How a Maths EE differs from class maths</h3><p>In AA SL we often start with a defined problem and decide how to solve it. In the EE you also define the problem: choose a useful representation, make assumptions, test a method and explain what your result means. A Maths EE is not a longer IA: it needs its own research question, sources and sustained line of argument.</p></div>
-<div class="callout"><h3>Try it as a class</h3><p>Look at the two curves above. Which one predicts better at the marked point? What extra evidence would you need before using either model to predict further ahead?</p></div>
+  </figure><div><span class="kicker">Discuss</span><h3>When is a prediction good enough?</h3><p>Look at the two curves. Which one predicts better at the marked point? What extra evidence would you need before using either model to predict further ahead?</p></div></div>
 </section>
 <section class="panel" id="topics" aria-labelledby="topics-title">
 <span class="kicker">02 · From interest to investigation</span><h2 id="topics-title">Pick a mathematical job.</h2>
@@ -204,6 +244,7 @@ End by asking me to state, in my own words: my tentative research question, the 
 <p>The supplied <strong>Reflection and progress form</strong> is for May/November 2027 onward. It records three formal sessions, ending with the viva voce. After that, write a reflective statement of no more than 500 words. Download the form and open it in a PDF reader that supports filling PDF forms.</p>
 <p class="actions"><a class="button" href="./documents/ee%20reflection%20form.pdf" download>Download blank reflection form</a><a class="button" href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Maths EE subject guidance ↗</a></p>
 </section>
+<nav class="chapter-step" aria-label="Previous and next section" hidden><a class="button" id="chapter-prev" hidden></a><a class="button" id="chapter-next" hidden></a></nav>
 </main>
 <footer class="wrap">Math Materials · IB source documents are credited to the International Baccalaureate. This teaching guide is not an IB publication.</footer>
 <script>
@@ -224,6 +265,27 @@ End by asking me to state, in my own words: my tentative research question, the 
   const tabs = Array.from(nav.querySelectorAll('a'));
   const panels = tabs.map(tab => document.querySelector(tab.getAttribute('href')));
   const ids = panels.map(panel => panel.id);
+  const rail = document.querySelector(".chapter-rail");
+  const step = document.querySelector(".chapter-step");
+  const previous = document.querySelector("#chapter-prev");
+  const next = document.querySelector("#chapter-next");
+  let current = -1;
+  rail.classList.add("js-chapters");
+  step.hidden = false;
+  function setStep(link, target, prefix, suffix) {
+    link.hidden = target < 0 || target >= tabs.length;
+    if (!link.hidden) {
+      link.href = "#" + ids[target];
+      link.textContent = prefix + tabs[target].textContent + suffix;
+    }
+  }
+  function jumpTo(index) {
+    view(ids[index], true);
+    panels[index].scrollIntoView({block:"start", behavior:"instant"});
+    panels[index].focus({preventScroll:true});
+  }
+  previous.addEventListener("click",event=>{event.preventDefault();jumpTo(current-1);});
+  next.addEventListener("click",event=>{event.preventDefault();jumpTo(current+1);});
   const labels = ['Antarctica’s coastline', 'Infinity and its paradoxes', 'Roof shapes and drainage'];
   const bench = document.querySelector('#workbench');
   let loaded = null, selected = 0;
@@ -256,6 +318,16 @@ End by asking me to state, in my own words: my tentative research question, the 
       tab.tabIndex = active ? 0 : -1;
       panels[i].hidden = !active;
     });
+    const n=ids.indexOf(id), changed=current!==n;
+    if(changed){
+      const prior=current; current=n;
+      document.querySelector("#chapter-number").textContent=String(n+1).padStart(2,"0");
+      setStep(previous,n-1,"← ","");setStep(next,n+1,""," →");
+      panels.forEach(p=>p.classList.remove("is-turning"));
+      if(prior>=0)panels[n].classList.add("is-turning");
+      rail.dataset.chapter=String(n);
+      rail.dispatchEvent(new CustomEvent("chapterchange",{detail:n}));
+    }
     if (id === 'examples' && loaded === null) setExample(selected);
     if (sync && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
   }
@@ -267,7 +339,7 @@ End by asking me to state, in my own words: my tentative research question, the 
     panels[i].setAttribute('role','tabpanel');
     panels[i].setAttribute('aria-labelledby',tab.id);
     panels[i].tabIndex = 0;
-    tab.addEventListener('click', (event) => { if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); view(ids[i],true); });
+    tab.addEventListener('click', (event) => { if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); const atRail=rail.getBoundingClientRect().top<=2; view(ids[i],true); if(atRail)panels[i].scrollIntoView({block:'start',behavior:'instant'}); });
     tab.addEventListener('keydown',event => {
       const next = ({ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1})[event.key];
       if(next === undefined) return;
@@ -301,6 +373,104 @@ End by asking me to state, in my own words: my tentative research question, the 
   window.addEventListener('popstate', restore);
   restore();
 })();
+</script>
+<script type="module">
+const reduces = matchMedia("(prefers-reduced-motion: reduce)");
+if (!reduces.matches && typeof WebGL2RenderingContext !== "undefined") {
+  try {
+    const THREE = await import("./vendor/three/three.module.min.js");
+    if (!reduces.matches) runPaper(THREE);
+  } catch { /* The inline folded-paper drawing remains visible. */ }
+}
+function runPaper(THREE) {
+  const stage = document.querySelector("#paper-stage");
+  const hero = document.querySelector("#paper-hero-canvas");
+  const railArt = document.querySelector("#paper-rail-canvas");
+  const rail = document.querySelector(".chapter-rail");
+  const phone = matchMedia("(max-width: 750px)");
+  const renderer = new THREE.WebGLRenderer({alpha:true, antialias:true, powerPreference:"low-power"});
+  renderer.setClearColor(0x000000,0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1,1.6));
+  renderer.domElement.setAttribute("aria-hidden","true");
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-3,3,2.2,-2.2,.1,25);
+  camera.position.set(2.15,2.1,7); camera.lookAt(0,0,0);
+  scene.add(new THREE.HemisphereLight(0xf7fff7,0x6c8777,2.05));
+  const sun = new THREE.DirectionalLight(0xfff5d5,1.55);sun.position.set(-3,4,4);scene.add(sun);
+  const rig = new THREE.Group(); scene.add(rig);
+  rig.rotation.set(-.15,.04,-.18);
+  const hinges=[];
+  const w=1.16;
+  const edgeTop=[.38,.92,1.06,.82,.42];
+  const edgeBottom=[-.52,-.78,-.91,-.73,-.42];
+  const colors=[0xb1cebf,0xf1ecd1,0x8fbcac,0x609583];
+  const second=[0x8bb4a2,0xd5dec1,0x78a795,0x487b68];
+  let parent=rig;
+  for(let i=0;i<4;i++){
+    const hinge=new THREE.Group();hinge.position.x=i===0?-2.12:w;parent.add(hinge);hinges.push(hinge);parent=hinge;
+    const a=[0,edgeBottom[i],0], b=[w,edgeBottom[i+1],0], c=[w,edgeTop[i+1],0], d=[0,edgeTop[i],0];
+    const e=[w*.56,.03,i%2===0?.23:-.16];
+    const points=[a,b,e,b,c,e,c,d,e,d,a,e];
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.Float32BufferAttribute(points.flat(),3)); geometry.computeVertexNormals();
+    const palette=[colors[i],second[i],colors[i],second[i]];
+    const materials=palette.map(color=>new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide,roughness:.93,metalness:0}));
+    for(let j=0;j<4;j++)geometry.addGroup(j*3,3,j);
+    hinge.add(new THREE.Mesh(geometry,materials));
+    const creases=new THREE.BufferGeometry().setFromPoints([a,b,b,c,c,d,d,a,a,e,e,c].map(p=>new THREE.Vector3(...p)));
+    hinge.add(new THREE.LineSegments(creases,new THREE.LineBasicMaterial({color:0x1c4938,transparent:true,opacity:.25})));
+  }
+  const poses=[[-.41,.98,-.88,.6],[-.76,1.48,-.9,.34],[-.19,.58,-1.12,1.28],[-.51,.72,-.28,.46],[-.98,1.52,-1.42,1.17],[-.18,.37,-.33,.2]];
+  let chapter=Number(rail.dataset.chapter||0), active=poses[chapter].slice(), target=active.slice(), raf=0;
+  let mount=null, heroVisible=true, resizing=null, enabled=true, headingTilt=-.18, targetTilt=-.18;
+  function fit(){
+    if(!mount || !enabled)return;
+    const w=Math.round(mount.clientWidth), h=Math.round(mount.clientHeight);if(!w||!h)return;
+    const aspect=w/h, halfHeight=Math.max(1.55,2.7/aspect);
+    camera.left=-halfHeight*aspect;camera.right=halfHeight*aspect;camera.top=halfHeight;camera.bottom=-halfHeight;
+    camera.updateProjectionMatrix();renderer.setSize(w,h,false); request();
+  }
+  function place(){
+    if(!enabled)return;
+    const where=heroVisible?hero:phone.matches?null:railArt;
+    if(where===mount)return;
+    resizing?.disconnect();mount=where;
+    if(mount){mount.append(renderer.domElement);resizing=new ResizeObserver(fit);resizing.observe(mount);fit();}
+    else renderer.domElement.remove();
+    stage.classList.toggle("has-canvas",mount===hero);
+    rail.classList.toggle("has-origami",!!mount);
+  }
+  function position(){
+    const scroll=heroVisible?Math.min(Math.max(scrollY,0)/Math.max(stage.offsetHeight,1),1):0;
+    target=poses[chapter].map((angle,i)=>angle+((i%2?-.19:.19)*scroll));
+    targetTilt=-.18+(chapter-2)*.026+scroll*.18;
+    request();
+  }
+  function request(){if(enabled&&mount&&!raf)raf=requestAnimationFrame(render);}
+  function render(){
+    raf=0;if(!mount||!enabled)return;
+    let remaining=false;
+    active=active.map((angle,i)=>{const delta=target[i]-angle; if(Math.abs(delta)<.003)return target[i];remaining=true;return angle+delta*.19;});
+    if(Math.abs(targetTilt-headingTilt)<.003)headingTilt=targetTilt; else {headingTilt+=(targetTilt-headingTilt)*.19;remaining=true;}
+    for(let i=0;i<4;i++)hinges[i].rotation.y=active[i];
+    rig.rotation.z=headingTilt;
+    renderer.render(scene,camera);
+    if(remaining)request();
+  }
+  function stop(){
+    enabled=false;cancelAnimationFrame(raf);raf=0;
+    stage.classList.remove("has-canvas");rail.classList.remove("has-origami");
+    renderer.domElement.remove();resizing?.disconnect();
+  }
+  renderer.domElement.addEventListener("webglcontextlost",stop,{once:true});
+  reduces.addEventListener("change",()=>{if(reduces.matches)stop();});
+  const observer=new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;place();position();},{threshold:.08});
+  observer.observe(stage);
+  phone.addEventListener("change",place);
+  rail.addEventListener("chapterchange",event=>{chapter=event.detail;position();});
+  window.addEventListener("scroll",()=>{if(heroVisible)position();},{passive:true});
+  place();position();
+}
 </script>
 </body>
 </html>
