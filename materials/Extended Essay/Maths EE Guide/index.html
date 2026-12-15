@@ -5,571 +5,383 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Maths Extended Essay · Math Materials</title>
-<script>
-try{const saved=localStorage.getItem("maths-ee-theme");if(saved==="light"||saved==="dark")document.documentElement.dataset.theme=saved;}catch{}
-</script>
-<style>
-:root{color-scheme:light;--ground:#e9e5dd;--paper:#f8f5ee;--ink:#251d1a;--muted:#62554c;--line:#d2c9bc;--accent:#a63829;--deep:#743627;--wash:#eee4d9;--notes:#e6d1c2;--mast:60px;--width:1120px}
-:root[data-theme=dark]{color-scheme:dark;--ground:#211e1c;--paper:#2a2521;--ink:#f5e9dc;--muted:#cbbbaf;--line:#51453e;--accent:#ffa593;--deep:#ffc2ad;--wash:#3a2e27;--notes:#47352e}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--ground:#211e1c;--paper:#2a2521;--ink:#f5e9dc;--muted:#cbbbaf;--line:#51453e;--accent:#ffa593;--deep:#ffc2ad;--wash:#3a2e27;--notes:#47352e}}
+<script>try{const t=localStorage.getItem("maths-ee-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<style>:root{color-scheme:light;--paper:#f4efe3;--bright:#fffaf0;--ink:#1a2e30;--muted:#4b6462;--line:#c8cfc0;--pale:#e6e9d8;--teal:#176354;--accent:#a1422b;--math-bg:#e1edda;--gold:#f2cb86;--night:#102d36;--header:58px;--width:1130px;--grade-a:#237767;--grade-b:#679785;--grade-c:#d3b570;--grade-d:#bb725a;--grade-e:#924939}
+:root[data-theme=dark]{color-scheme:dark;--paper:#152b30;--bright:#1a3438;--ink:#f3f0dd;--muted:#b9cfc8;--line:#456469;--pale:#203e3d;--teal:#9de0c3;--accent:#ffc0a2;--math-bg:#25493e;--grade-a:#65bb9e;--grade-b:#79a9a2;--grade-c:#e0b86f;--grade-d:#d68468;--grade-e:#bf5b51}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--paper:#152b30;--bright:#1a3438;--ink:#f3f0dd;--muted:#b9cfc8;--line:#456469;--pale:#203e3d;--teal:#9de0c3;--accent:#ffc0a2;--math-bg:#25493e;--grade-a:#65bb9e;--grade-b:#79a9a2;--grade-c:#e0b86f;--grade-d:#d68468;--grade-e:#bf5b51}}
 *{box-sizing:border-box}
-html{scroll-padding-top:var(--mast)}
-body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}
-body,main{isolation:isolate}
+html{scroll-padding-top:var(--header)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}
 [hidden]{display:none!important}
-a{color:inherit;text-underline-offset:.22em}
-a:hover,button:hover,summary:hover{color:var(--accent)}
-button,select{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-h1,h2,h3,p{margin:0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:.96;letter-spacing:-.065em}
-h3{font-size:1.15rem;line-height:1.3}
-h1{font-size:clamp(4rem,8.2vw,8.25rem)}
-h2{font-size:clamp(2.8rem,6vw,5.5rem)}
-.wrap{width:min(var(--width),calc(100% - clamp(2.4rem,9vw,10rem)));margin-inline:auto}
-.sr-only,.symbols,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip:focus{position:fixed;z-index:12;top:.6rem;left:.8rem;background:var(--paper);padding:.5rem .7rem}
-.eyebrow,.folio,.fold-sticky p,.case-num{font:650 .71rem/1.3 ui-monospace,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.masthead{position:sticky;top:0;z-index:9;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
-.mast-inner{height:var(--mast);width:min(calc(100% - 2.4rem),1370px);margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
-.home-mark{text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap}.home-mark small,.home-mark span{font-size:.85em;color:var(--muted)}
-.masthead nav{display:flex;gap:clamp(.65rem,2vw,1.65rem)}
-.masthead nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:.88rem;color:var(--muted);border-bottom:1px solid transparent}
-.masthead nav a[aria-current=location]{color:var(--accent);border-color:currentColor}
-.theme{justify-self:end}.theme select{padding:.35rem;background:var(--paper);color:var(--muted);border:0;font-size:.86rem;min-height:44px}
-#progress-bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.paper-world{position:fixed;z-index:0;inset:var(--mast) 0 0;pointer-events:none;overflow:hidden}
-.paper-world canvas{display:block;width:100%;height:100%}
-.scene,.chapter{position:relative;z-index:1}
-.cover{min-height:calc(100svh - var(--mast));display:grid;grid-template-rows:1fr auto}
-.cover-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;position:relative;min-height:570px}
-.cover-copy{z-index:2;padding:3.5rem 0 2rem;position:relative}
-.cover-copy .eyebrow{margin-bottom:1.15rem}
-.cover-copy h1{margin-bottom:1.25rem;width:max-content;max-width:116%}
-.cover-copy p:not(.eyebrow){max-width:31ch;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.28rem)}
-.begin{display:inline-flex;align-items:center;gap:1rem;font-weight:650;text-decoration:none;margin-top:1.7rem;padding:.35rem 0;min-height:44px;border-bottom:1px solid currentColor}
-.begin span{color:var(--accent)}
-.fallback-paper{width:100%;height:auto;display:block;max-width:790px;justify-self:center;color:var(--ink)}
-.cover .fallback-paper{width:130%;margin-inline-start:0}
-.paper-ready .fallback-paper{visibility:hidden}
-.folio{display:flex;align-items:center;gap:1.15rem;padding:0 0 1.4rem;color:var(--muted)}
-.folio-rule{height:1px;flex:1;background:var(--line)}
-.chapter{background:var(--paper);border-block:1px solid var(--line);padding:clamp(3.3rem,8vw,8rem) 0}
-.chapter-heading{max-width:820px;margin:0 0 clamp(2.3rem,5vw,4.2rem)}
-.chapter-heading .eyebrow{margin-bottom:.95rem}
-.lede{font-size:clamp(1.12rem,2.2vw,1.45rem);color:var(--muted);margin-top:1.15rem;max-width:57ch}
-.overview-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1rem,5vw,4.5rem)}
-.overview-grid h3{margin-bottom:.45rem}
-.overview-grid p,.data-note{color:var(--muted)}
-.moves{padding-left:1.25rem;margin:1rem 0;max-width:63ch}.moves li{margin-bottom:.6rem;padding-left:.18rem}.moves li::marker{color:var(--accent);font-variant-numeric:tabular-nums}
-.model-study{padding:1rem;background:var(--wash);border:1px solid var(--line)}
-.model-study figure{margin:0}.model-study svg{display:block;width:100%;height:auto}.model-study p{margin:.65rem .15rem 0;font-size:.91rem}
-.stat-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:clamp(2.4rem,6vw,4.6rem);padding:1.2rem 0;border-block:1px solid var(--line)}
-.stat-line strong{display:block;font:400 clamp(2.05rem,4.8vw,4.1rem)/1.1 Georgia,serif;letter-spacing:-.05em;color:var(--deep)}
-.stat-line span{display:block;color:var(--muted);font-size:.89rem;max-width:24ch;margin-top:.3rem}
-.data-note{font-size:.86rem;margin:.7rem 0 1.25rem}
-.drawer{border-top:1px solid var(--line);padding:.1rem 0}
-.drawer:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer}
-.drawer summary{font-size:.95rem;font-weight:650;padding:.63rem 0}
-.drawer-body{padding:.35rem 0 1.3rem;color:var(--muted)}
-.drawer-body a{color:var(--ink)}.drawer-body h3{color:var(--ink)}
-.drawer-body p:not(:last-child){margin-bottom:.65rem}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:.65rem 0}
-.card{border-top:1px solid var(--line);padding:.75rem 0}
-.tag{font-size:.74rem;color:var(--accent);display:block;margin-bottom:.35rem}.card h3{margin-bottom:.35rem}
-.callout{padding:.8rem 1rem;border-left:2px solid var(--accent);background:var(--wash);margin:.75rem 0}
-.metric{display:none}.number{font-weight:700}
-.data-drawer>.cols{display:none}
-.graph{display:grid;grid-template-columns:10rem minmax(0,1fr) 3.6rem;gap:.45rem .72rem;max-width:690px;align-items:center;margin:.6rem 0 1.1rem}
-.track{height:.63rem;background:var(--wash);display:block}.track b{display:block;background:var(--accent);height:100%;width:var(--share)}
-.graph strong{text-align:right}
-.stats-table{overflow:auto}.stats-table table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}
-.stats-table td,.stats-table th{padding:.36rem .5rem;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-.stats-table th:first-child{text-align:left}.stats-table caption{text-align:left;padding:.2rem}
-.fold-stage{height:86svh;min-height:490px}
-.fold-sticky{position:sticky;top:calc(var(--mast) + 1.25rem);height:65svh;display:grid;place-items:center}
-.fold-sticky .fallback-paper{width:min(88%,720px)}
-.fold-sticky p{position:absolute;bottom:2.5vh;left:max(calc((100% - var(--width)) / 2),5vw);display:flex;align-items:center;gap:.8rem}
-.fold-sticky p span{display:block;width:2rem;height:1px;background:currentColor;opacity:.55}
-.case-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-bottom:1.5rem}
-.case-menu details{border-top:1px solid var(--line);margin:0;padding:.55rem 0}
-.case-menu details[open]{border-color:var(--accent)}
-.case-menu summary{list-style:none;display:grid;grid-template-columns:2rem 1fr;align-items:baseline;gap:.2rem;text-decoration:none;font-weight:650;line-height:1.3;padding:.32rem 0}
-.case-menu summary::after{content:"+";grid-column:1;color:var(--muted);display:none}
-.case-menu summary::-webkit-details-marker{display:none}
-.case-menu details[open] summary{color:var(--deep)}
-.case-menu small{display:block;color:var(--muted);font-size:.77rem;font-weight:400;margin-top:.25rem}
-.case-menu p{color:var(--muted);font-size:.9rem;margin:.35rem 0 0 2.2rem}
-.archive-footer,.archive-links{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;color:var(--muted)}
-.archive-footer{border-top:1px solid var(--line);padding-top:.8rem}
-.archive-footer details{font-size:.86rem}
-.archive-footer ul{padding-left:1.3rem}
-.archive-links{justify-content:flex-start;font-size:.87rem;margin:.65rem 0 1.05rem}
-.archive-links span{margin-left:auto;font-size:.78rem}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-.pair article{min-width:0;background:var(--paper)}
-.pair header{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.58rem .78rem;font-size:.87rem}
-.pair header strong{margin-right:auto}
-.pair iframe{display:block;width:100%;border:0;height:clamp(320px,59vh,670px);background:var(--wash)}
-.viewer-controls{display:none}
-.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,5vw,5rem);align-items:start}
-.prompt-grid .chapter-heading{margin:0}.prompt-sheet{border-top:1px solid var(--accent);padding-top:1.13rem}
-.prompt-actions{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin:.8rem 0 .35rem}
-.solid,.quiet{padding:.38rem .68rem;font-size:.91rem;min-height:44px;display:inline-flex;align-items:center;font-weight:650}
-.solid{border:1px solid var(--ink);color:var(--paper);background:var(--ink)}
-.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.quiet{border:0;background:transparent;color:var(--ink);padding-inline:0;text-decoration:underline;text-underline-offset:.25em}
-.quiet[aria-pressed=true]{color:var(--accent)}
-.status{display:block;font-size:.82rem;color:var(--muted)}
-.status:empty{display:none}
-.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.91rem;color:var(--muted);padding:.35rem 0}
-.footer{display:flex;justify-content:space-between;gap:.8rem;padding:1.4rem 0 2.1rem;color:var(--muted);font-size:.88rem}
-@media(max-width:800px){.pair{grid-template-columns:1fr}.viewer-controls{display:flex;gap:1.1rem;margin:0 0 .4rem}.pair[data-view=essay] article[data-kind=feedback],.pair[data-view=feedback] article[data-kind=essay]{display:none}}
-@media(max-width:680px){
- :root{--mast:53px}.wrap{width:calc(100% - 2.1rem)}.mast-inner{width:calc(100% - 1.2rem);gap:.4rem}.home-mark{font-size:.79rem}.home-mark small,.home-mark span{display:none}.masthead nav{gap:.55rem}.masthead nav a,.theme select{font-size:.73rem}.theme select{padding-inline:0}
- .cover-inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;min-height:min(700px,calc(100svh - 100px));padding-bottom:1rem}
- .cover-copy{padding:clamp(2rem,11svh,5rem) 0 .35rem}.cover-copy h1{width:auto;max-width:none;font-size:clamp(2.85rem,11vw,4.65rem)}.cover-copy .eyebrow{margin-bottom:.65rem}.cover-copy h1{margin-bottom:.75rem}.begin{margin-top:.55rem}.cover .fallback-paper{width:100%;max-height:290px;align-self:center;margin:0}
- .folio{gap:.65rem;padding-bottom:.72rem;font-size:.64rem}.chapter{padding:3.1rem 0 3.25rem}.chapter-heading{margin-bottom:2rem}
- .overview-grid,.prompt-grid,.cols{grid-template-columns:1fr;gap:1.25rem}.stat-line{gap:.43rem;padding:.85rem 0}.stat-line strong{font-size:clamp(1.9rem,8vw,3.2rem)}.stat-line span{font-size:.71rem;line-height:1.35}
- .graph{grid-template-columns:6.8rem minmax(0,1fr) 2.9rem;font-size:.79rem}.fold-stage{min-height:290px;height:52svh}.fold-sticky{height:44svh;top:var(--mast)}.fold-sticky p{top:.85rem;bottom:auto}
- .case-menu{grid-template-columns:1fr;gap:0;margin-bottom:.85rem}.case-menu p{margin:.15rem 0 .35rem 2.2rem}
- .archive-links span{margin-left:0;flex-basis:100%}.prompt-grid .chapter-heading{margin:0 0 .65rem}
+a{color:inherit;text-underline-offset:.23em}
+a:hover,button:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+p,h1,h2,h3,figure,ol,ul{margin:0}
+h1,h2{font:400 clamp(2.8rem,6.8vw,6.6rem)/.92 Georgia,"Times New Roman",serif;letter-spacing:-.054em}
+h3{font-size:1.14rem;line-height:1.28}
+.wrap{width:min(var(--width),calc(100% - clamp(2.25rem,9vw,10rem)));margin-inline:auto}
+.sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:.4rem;left:.6rem;z-index:12;background:var(--paper);padding:.5rem}
+.overline,.folio{font:650 .72rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.mast{position:sticky;top:0;z-index:9;background:var(--night);color:#f4f0dc;border-bottom:1px solid #506968}
+.mast-inner{width:min(calc(100% - 2.4rem),1360px);height:var(--header);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.1rem}
+.brand{font-weight:700;text-decoration:none;font-size:.94rem;white-space:nowrap}.brand span{color:#a6c3bf;font-weight:500}
+.mast nav{display:flex;align-items:stretch;gap:clamp(.65rem,2.5vw,2.25rem)}
+.mast nav a{display:flex;align-items:center;text-decoration:none;font-size:.88rem;color:#c6d7cd;min-height:44px;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current=location]{color:#fae1a8;border-bottom-color:currentColor}
+#reading-progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:#edc378;transform:scaleX(0);transform-origin:left}
+.opening{isolation:isolate;position:relative;min-height:calc(87svh - var(--header));background:#102d36;color:#faf3dc;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.cover-art{position:absolute;inset:0 0 0 24%;isolation:isolate;pointer-events:none;overflow:hidden}
+.cover-art img,.cover-art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 56%}
+.cover-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102d36 0%,#102d3600 35%),linear-gradient(0deg,#0d2730 0%,#0d273000 16%);pointer-events:none}
+.cover-art img{transform:translate3d(var(--pan-x,0px),var(--pan-y,0px),0) scale(var(--pan-scale,1));transform-origin:52% 57%}.cover-art canvas{pointer-events:none}
+.field-intro{position:relative;z-index:2;display:flex;align-items:center;padding-block:5.25rem 3.2rem;min-height:590px}
+.headline{width:min(100%,580px)}.headline h1{font-size:clamp(4.1rem,7.5vw,7.6rem);margin:.78rem 0 1.03rem}
+.headline .overline,.folio{color:#f2cb86}
+.opening-lede{font-size:clamp(1rem,1.75vw,1.25rem);color:#e6ede0;max-width:29ch;text-shadow:0 1px 7px #0e2c33}
+.into{display:inline-flex;align-items:center;gap:.8rem;padding:.45rem 0;min-height:44px;border-bottom:1px solid currentColor;text-decoration:none;margin-top:1.3rem;font-weight:650;color:#fae1a8}
+.into:hover{color:#fff4cd}
+.folio{z-index:2;display:flex;justify-content:space-between;align-items:center;position:relative;padding:0 0 1rem}
+.chapter{padding:clamp(3rem,7.5vw,6.7rem) 0}
+.results{background:var(--paper)}.examples{background:var(--pale);border-block:1px solid var(--line)}
+.heading{max-width:790px;margin:0 0 clamp(1.75rem,4.7vw,3.6rem)}.heading .overline{margin-bottom:.7rem}
+.heading h2{font-size:clamp(2.8rem,6.4vw,6rem)}
+.heading>p:not(.overline){max-width:53ch;margin-top:.9rem;color:var(--muted);font-size:clamp(1.05rem,1.63vw,1.3rem)}
+.key-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem;border-block:1px solid var(--line);padding:1.1rem 0 1.5rem}
+.key-figures>div{position:relative;padding:.22rem .3rem .1rem 0}
+.key-figures>div:nth-child(2){background:var(--math-bg);border-left:3px solid var(--teal);padding-left:.82rem}
+.key-figures>div>span{color:var(--teal);font-size:.83rem;font-weight:700;letter-spacing:.02em}
+.key-figures strong{display:block;margin:.25rem 0;font:400 clamp(2.5rem,5.5vw,5.2rem)/1 Georgia,serif;letter-spacing:-.055em;color:var(--ink)}
+.inline-unit{font-size:.43em;letter-spacing:0;color:var(--muted)}
+.key-figures p{max-width:29ch;color:var(--ink);font-size:.98rem}.key-figures small{display:block;color:var(--muted);margin-top:.3rem;font-size:.8rem}
+.participation{height:.47rem;background:var(--line);max-width:270px;margin-top:.65rem}
+.participation b{display:block;background:var(--teal);width:var(--w);height:100%}
+.charts{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(.8rem,4vw,2.7rem);margin:clamp(1.9rem,5vw,4.25rem) 0}
+.chart{padding:clamp(.95rem,2.8vw,1.65rem);background:var(--bright);border:1px solid var(--line)}
+.chart h3{font-size:1.25rem;margin:.25rem 0 .32rem}.chart figcaption p,.chart-note,.table-heading p{font-size:.87rem;color:var(--muted)}
+.grade-stack{width:100%;height:1.55rem;display:flex;margin:1.45rem 0 .92rem;overflow:hidden;isolation:isolate}
+.grade-stack:empty{display:none}
+.grade-stack i{display:block;flex:0 0 var(--w);height:100%}
+.g0{background:var(--grade-a)}.g1{background:var(--grade-b)}.g2{background:var(--grade-c)}.g3{background:var(--grade-d)}.g4{background:var(--grade-e)}
+.grade-key{list-style:none;padding:0;font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.grade-key li{display:grid;grid-template-columns:.72rem 1fr 4.3rem 3.3rem;gap:.5rem;align-items:center;padding:.29rem 0;border-bottom:1px solid var(--line);font-size:.92rem}.grade-key li i{width:.67rem;height:.67rem}.grade-key li span,.grade-key li strong{text-align:right}.grade-key li span{color:var(--muted)}
+.scale,.comparison-list li{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(4.8rem,1.5fr) 3.25rem;align-items:center;gap:.6rem}
+.scale{font-size:.66rem;color:var(--muted);margin-top:1.25rem;margin-bottom:.35rem;display:flex;justify-content:space-between;padding-left:calc((100% - 4.45rem)/2.5 + .55rem);padding-right:3.75rem}
+.comparison-list{list-style:none;padding:0;font-size:.85rem;font-variant-numeric:tabular-nums}
+.comparison-list li{padding:.3rem .37rem}.comparison-list li strong{text-align:right}.comparison-list li.math-row{background:var(--math-bg);font-weight:800;color:var(--teal);border-left:2px solid var(--teal)}
+.comparison-list li.total-row{border-top:1px solid var(--line);margin-top:.3rem}
+.rail{display:block;height:.62rem;background:var(--pale);position:relative;overflow:hidden}
+.rail::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.rail b{display:block;width:var(--w);height:100%;background:#819b8e}.math-row .rail b{background:var(--teal)}
+.table-heading h3{font-size:1.32rem;margin-bottom:.24rem}
+.table-wrap{overflow:auto;margin:.75rem 0 1.35rem;border:1px solid var(--line);background:var(--bright);max-width:100%}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:650px;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{text-align:right;padding:.58rem .67rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{position:sticky;left:0;z-index:1;background:var(--bright);text-align:left;white-space:normal;min-width:125px}
+thead th{background:var(--pale);color:var(--muted);font-weight:650}
+thead th:first-child{background:var(--pale)}
+tr.math-row td,tr.math-row th{background:var(--math-bg);color:var(--teal);font-weight:800}
+tr.math-row th{box-shadow:inset 3px 0 var(--teal)}
+tr.total-row td,tr.total-row th{font-weight:750;border-bottom:0}
+tr.math-row td:last-child{box-shadow:inset 0 -2px var(--teal)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;padding:1rem 0 1.4rem}
+.takeaways p{font-size:.92rem;color:var(--muted);margin-top:.3rem;max-width:54ch}.source-note{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:.8rem}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem}
+.case{min-width:0;background:var(--bright);border:1px solid var(--line)}.case svg{width:100%;height:auto;display:block}
+.case-copy{padding:1rem}.case-copy .overline{font-size:.66rem}.case-copy h3{font:400 1.65rem/1.03 Georgia,serif;letter-spacing:-.026em;margin:.32rem 0 .65rem}
+.case-copy>p:not(.overline){font-size:.91rem;color:var(--muted);margin:.55rem 0}.case-copy>p b{color:var(--ink)}
+.case-copy .ask{border-top:1px solid var(--line);padding-top:.65rem}
+.way-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,5vw,4rem)}
+.way-grid .heading{margin:0}.steps{padding-left:1.15rem;margin:1rem 0}.steps li{padding-left:.22rem;margin-bottom:.3rem}.steps li::marker{color:var(--teal)}.small{font-size:.83rem!important;color:var(--muted)}
+.prompt{background:var(--bright);border:1px solid var(--line);border-top:3px solid var(--teal);padding:1rem}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.prompt-head div,.theme{display:flex;align-items:center;gap:.55rem}
+.prompt-head button,.prompt-head a,.theme button{border:0;background:transparent;display:inline-flex;align-items:center;min-height:42px;color:var(--teal);padding:.15rem;text-decoration:underline;text-underline-offset:.2em;font-size:.85rem}
+.prompt-head button:hover,.prompt-head a:hover,.theme button:hover{color:var(--accent)}
+.prompt pre{font:inherit;font-size:.88rem;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--muted)}
+#copy-status{font-size:.81rem;color:var(--teal)}#copy-status:empty{display:none}
+.references{background:var(--pale);border-block:1px solid var(--line)}
+.reference-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.reference-grid>div{border-top:1px solid var(--line);padding:.8rem 0 0}.reference-grid p,.reference-grid li{font-size:.94rem;color:var(--muted)}
+.reference-grid ul{list-style:none;padding:0}.reference-grid li{padding:.38rem 0}.reference-grid .pack-list li{border-bottom:1px solid var(--line);font-size:.88rem}
+.reference-grid a{color:var(--ink)}
+.footer{padding-block:.7rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.theme button[aria-pressed=true]{font-weight:760;text-decoration-thickness:2px}
+@media(max-width:780px){.cover-art{inset:0 0 0 16%}.field-intro{min-height:490px}.headline h1{font-size:clamp(3.2rem,8vw,6.25rem)}.cases{grid-template-columns:1fr}.case{display:grid;grid-template-columns:minmax(0,.7fr) 1.3fr}.case svg{height:100%;object-fit:cover;overflow:hidden}.case-copy{padding:.88rem}.charts{grid-template-columns:1fr}.chart{max-width:none}.comparison-list{font-size:.9rem}}
+@media(max-width:620px){:root{--header:52px}.mast-inner{width:calc(100% - 1rem);gap:.38rem}.mast nav{gap:.53rem}.mast nav a,.brand{font-size:.73rem}.brand span{display:none}.wrap{width:calc(100% - 2rem)}
+ .opening{min-height:0}.field-intro{min-height:0;padding:1.6rem 0 .25rem;align-items:flex-start;grid-row:1}.headline h1{font-size:clamp(3.22rem,10.8vw,4.9rem);margin:.38rem 0 .64rem}.opening-lede{font-size:.98rem}.into{margin-top:.39rem}.cover-art{grid-row:2;position:relative;inset:auto;min-height:255px;aspect-ratio:1.44}.cover-art::after{background:linear-gradient(180deg,#102d36 0%,#102d3600 20%),linear-gradient(0deg,#102d36 0%,#102d3600 9%)}.folio{grid-row:3;font-size:.65rem;padding-bottom:.63rem}
+ .chapter{padding:2.75rem 0}.heading{margin-bottom:1.58rem}.heading h2{font-size:clamp(2.85rem,10.5vw,4.75rem)}.heading>p:not(.overline){font-size:1.04rem}.key-figures{grid-template-columns:1fr;gap:.7rem;padding:.75rem 0}.key-figures>div{padding-bottom:.45rem;border-bottom:1px solid var(--line)}.key-figures>div:last-child{border-bottom:0}.key-figures strong{font-size:3.2rem}.key-figures p{max-width:39ch}.key-figures>div:nth-child(2){padding:.45rem .7rem}
+ .scale,.comparison-list li{gap:.33rem;grid-template-columns:minmax(6rem,1.15fr) minmax(2rem,1fr) 2.9rem;font-size:.78rem}.scale{font-size:.62rem;padding-left:calc((100% - 3.56rem)/2.15*1.15 + .33rem);padding-right:3.24rem}.takeaways,.reference-grid,.way-grid{grid-template-columns:1fr;gap:1rem}.cases{gap:.75rem}.case{grid-template-columns:1fr}.case svg{height:auto}.case-copy h3{font-size:1.58rem}
 }
-@media(prefers-reduced-motion:reduce){.cover{min-height:0}.cover-inner{min-height:0;padding-block:1.3rem}.fold-stage{min-height:200px;height:31svh}.fold-sticky{height:31svh}.fold-sticky .fallback-paper{width:min(57%,450px)}}
-@media print{.masthead,.paper-world,.fold-stage,.paper-world,.prompt-actions,.pair iframe,.begin{display:none!important}.cover,.cover-inner{min-height:0}.chapter{padding:1rem 0}.cover-copy{padding:0}.chapter-heading{margin-bottom:1rem}}
+@media(max-width:345px){.mast-inner{gap:.27rem}.mast nav{gap:.39rem}.mast nav a,.brand{font-size:.68rem}.headline h1{font-size:3.05rem}}
+@media(prefers-reduced-motion:reduce){.opening{min-height:0}.field-intro{min-height:440px}.cover-art canvas{display:none}@media(max-width:620px){.field-intro{min-height:0}}}
+@media print{.mast,.cover-art,.into,.footer,.prompt-head div{display:none!important}.opening{min-height:0;background:#fff;color:#000}.headline .overline,.opening-lede{color:#333}.field-intro{min-height:0;padding:1rem 0}.chapter{padding:1rem 0}.cases,.charts{display:block}}.compare-trigger{display:inline-block;margin-top:.15rem;color:var(--teal);font-size:.85rem;font-weight:700}
+.compare-trigger span{margin-left:.16rem}
+.case-thread{color:var(--muted);font-size:.94rem;margin:.65rem 0 1.2rem;max-width:75ch}
+.case-thread b{color:var(--ink)}
+.pack-list li b{display:block;color:var(--ink);font-size:.94rem}.pack-list li div{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.reviewer{background:var(--paper);color:var(--ink);border:1px solid var(--line);width:min(1270px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);padding:0}
+.reviewer::backdrop{background:#09242bd9}
+.reader-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem .86rem;border-bottom:1px solid var(--line)}
+.reader-head h2{font-size:clamp(1.35rem,2.9vw,2.35rem);letter-spacing:-.025em;line-height:1.08}
+.reader-head form button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:.45rem .65rem;min-width:62px;min-height:40px;white-space:nowrap}
+.reader-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.reader-pair article{min-width:0;background:var(--bright)}
+.reader-pair article header{display:flex;justify-content:space-between;align-items:center;gap:.45rem;padding:.45rem .7rem;font-size:.84rem}
+.reader-pair iframe{display:block;border:0;width:100%;height:min(73vh,750px);background:var(--pale)}
+@media(max-width:680px){.reader-pair{grid-template-columns:1fr}.reader-pair iframe{height:49vh}.reader-head{position:sticky;top:0;background:var(--paper);z-index:1}}
+.reviewer{width:min(1050px,calc(100% - 1rem))}
+.reader-tools{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:0 .8rem;border-bottom:1px solid var(--line);background:var(--bright)}
+.reader-tools>a{flex-shrink:0;font-size:.83rem;color:var(--teal)}
+.reader-tabs{min-width:0;display:flex;gap:.6rem;flex-wrap:wrap}
+.reader-tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:.33rem .05rem;min-height:42px;font-size:.86rem}
+.reader-tabs button[aria-selected=true]{border-color:var(--teal);color:var(--teal);font-weight:750}
+#reader-preview{display:block;border:0;width:100%;height:min(75dvh,810px);background:var(--pale)}
+@media(max-width:440px){.reader-tools{flex-wrap:wrap;gap:0;padding:0 .5rem .3rem}.reader-tabs button{min-height:35px;font-size:.81rem}.reader-tools>a{margin-left:auto}.reader-head{gap:.35rem}.reader-head h2{font-size:1.28rem}}
 </style>
 </head>
 <body>
-<a class="skip" href="#overview">Skip to the guide</a>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="symbols">
- <symbol id="paper-mark" viewBox="0 0 720 440">
-  <path fill="currentColor" opacity=".08" d="M151 327 537 344 691 292 399 209 111 258Z"/>
-  <path fill="#c94b38" d="M68 243 251 84 372 162 266 312Z"/>
-  <path fill="#e58b71" d="M251 84 377 115 372 162Z"/>
-  <path fill="#f5ded2" d="M266 312 372 162 561 238Z"/>
-  <path fill="#ab4032" d="M377 115 589 154 561 238 372 162Z"/>
-  <path fill="#df7963" d="M266 312 561 238 663 295 500 363Z"/>
-  <path fill="#773529" d="M500 363 663 295 588 350Z"/>
-  <path fill="none" stroke="#65352b" stroke-opacity=".33" stroke-width="1.5" d="M68 243 251 84 377 115 589 154 561 238 663 295 588 350 500 363 266 312ZM251 84 372 162 266 312M377 115 372 162 561 238 500 363"/>
- </symbol>
-</svg>
-<header class="masthead">
- <div class="mast-inner">
-  <a class="home-mark" href="../../../#extended-essay">Math Materials<span aria-hidden="true"> / </span><small>EE</small></a>
-  <nav aria-label="Guide chapters"><a href="#overview">Overview</a><a href="#exemplars">Exemplars</a><a href="#wayfinder">Wayfinder</a></nav>
-  <label class="theme" id="theme-control" hidden><span class="sr-only">Colour theme</span><select id="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
- </div>
- <span id="progress-bar" aria-hidden="true"></span>
+<a class="skip" href="#overview">Skip to the results</a>
+<header class="mast">
+ <div class="mast-inner"><a href="../../../#extended-essay" class="brand" aria-label="Back to Math Materials">Math Materials <span>/ EE</span></a>
+ <nav aria-label="Guide sections"><a href="#overview">Results</a><a href="#exemplars">Exemplars</a><a href="#wayfinder">Wayfinder</a><a href="#references">References</a></nav></div><i id="reading-progress" aria-hidden="true"></i>
 </header>
 <main>
- <div class="paper-world" id="paper-world" aria-hidden="true"></div>
- <section id="cover" class="cover scene" data-scene="cover" aria-labelledby="cover-title">
-  <div class="wrap cover-inner">
-   <div class="cover-copy"><p class="eyebrow">IB Mathematics · Extended Essay</p>
-    <h1 id="cover-title">A question<br>worth unfolding.</h1>
-    <p>Bring the maths you know to a problem you haven’t seen before. You don’t need HL to start.</p>
-    <a class="begin" href="#overview">Begin <span aria-hidden="true">↓</span></a>
-   </div>
-   <svg class="fallback-paper" aria-hidden="true" viewBox="0 0 720 440"><use href="#paper-mark"/></svg>
+ <section class="opening" id="cover" aria-labelledby="cover-title">
+  <div class="cover-art">
+   <img src="./art/field-atlas.svg" width="1200" height="800" alt="" fetchpriority="high">
+   <canvas id="atlas-motion" aria-hidden="true" hidden></canvas>
   </div>
-  <div class="wrap folio"><span>01 / 03</span><span class="folio-rule"></span><span>Scroll to unfold</span></div>
+  <div class="field-intro wrap"><div class="headline"><p class="overline">Maths Extended Essay · May 2026 results</p><h1 id="cover-title">Who writes<br>a Maths EE?</h1><p class="opening-lede">Not many students choose it. Those who did had the highest share of A or B grades.</p>
+  <a class="into" href="#overview">Read the results <span aria-hidden="true">↓</span></a></div></div>
+  <div class="folio wrap"><span>IB Diploma Programme</span><span>01 / 04</span></div>
  </section>
-
- <section id="overview" class="chapter" aria-labelledby="overview-title">
+ <section class="chapter results" id="overview" aria-labelledby="results-title">
   <div class="wrap">
-   <header class="chapter-heading"><p class="eyebrow">01 · Overview</p><h2 id="overview-title">Use the maths you know.</h2>
-    <p class="lede">AA SL and HL students work to the same EE criteria. A focused question, reasoning you can explain and a thoughtful check matter more than complicated maths.</p>
+   <header class="heading results-heading"><p class="overline">01 / Results</p><h2 id="results-title">A small group.<br>A strong result.</h2><p>Here’s how Maths compares with other Extended Essay subjects in the May 2026 session.</p></header>
+   <div class="key-figures">
+    <div><span>Participation</span><strong>3,563</strong><p>Maths entries out of 103,944 across all groups.</p><div class="participation" role="img" aria-label="Mathematics made up 3.4% of all entries"><b style="--w:3.4278%"></b></div><small>That’s 3.4% of all entries.</small></div>
+    <div><span>Grade outcome</span><strong>49.8%</strong><p>of <b>graded Maths essays</b> earned an A or B. Across all graded essays, it was 42.0%.</p><small>1,762 of 3,540 graded Maths essays.</small></div>
+    <div><span>Rank</span><strong>1st<span class="inline-unit"> of 7</span></strong><p>by A/B share. For A alone, Maths placed third, behind the arts and language and literature.</p><small>Includes the interdisciplinary category.</small></div>
+   </div>
+   <div class="charts">
+    <figure class="chart grade-chart"><figcaption><span class="overline">Maths only</span><h3>What grades did Maths EEs get?</h3><p>Share of the 3,540 Maths essays awarded a grade.</p></figcaption>
+     <div class="grade-stack" aria-hidden="true"><i class="g0" style="--w:12.93785311%"></i><i class="g1" style="--w:36.83615819%"></i><i class="g2" style="--w:41.07344633%"></i><i class="g3" style="--w:8.98305085%"></i><i class="g4" style="--w:0.16949153%"></i></div>
+     <ul class="grade-key" aria-label="Mathematics grade counts and percentages"><li><i class="g0" aria-hidden="true"></i><b>A</b><strong>12.9%</strong><span>458</span></li><li><i class="g1" aria-hidden="true"></i><b>B</b><strong>36.8%</strong><span>1,304</span></li><li><i class="g2" aria-hidden="true"></i><b>C</b><strong>41.1%</strong><span>1,454</span></li><li><i class="g3" aria-hidden="true"></i><b>D</b><strong>9.0%</strong><span>318</span></li><li><i class="g4" aria-hidden="true"></i><b>E</b><strong>0.2%</strong><span>6</span></li></ul>
+     <p class="chart-note">The 23 entries with no grade are not in this distribution.</p>
+    </figure>
+    <figure class="chart comparison"><figcaption><span class="overline">All groups</span><h3>How often did students earn an A or B?</h3><p>Percent of graded essays. All bars use the same 0–100% scale.</p></figcaption>
+     <div class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+     <ol class="comparison-list"><li class="math-row"><span>Mathematics</span><span class="rail" aria-hidden="true"><b style="--w:49.77401130%"></b></span><strong>49.8%</strong></li>
+<li><span>Sciences</span><span class="rail" aria-hidden="true"><b style="--w:47.58121953%"></b></span><strong>47.6%</strong></li>
+<li><span>Language and literature</span><span class="rail" aria-hidden="true"><b style="--w:42.92486371%"></b></span><strong>42.9%</strong></li>
+<li><span>The arts</span><span class="rail" aria-hidden="true"><b style="--w:42.37063978%"></b></span><strong>42.4%</strong></li>
+<li><span>Individuals and societies</span><span class="rail" aria-hidden="true"><b style="--w:39.75589061%"></b></span><strong>39.8%</strong></li>
+<li><span>Interdisciplinary</span><span class="rail" aria-hidden="true"><b style="--w:36.61032028%"></b></span><strong>36.6%</strong></li>
+<li><span>Language acquisition</span><span class="rail" aria-hidden="true"><b style="--w:35.90243902%"></b></span><strong>35.9%</strong></li>
+<li class="total-row"><span>All EEs</span><span class="rail" aria-hidden="true"><b style="--w:41.98435594%"></b></span><strong>42.0%</strong></li>
+</ol>
+    </figure>
+   </div>
+   <div class="table-heading"><h3>The full comparison</h3><p>Counts are entries. Grade percentages are based only on essays with a grade.</p></div>
+   <div class="table-wrap" role="region" tabindex="0" aria-label="Grade distributions by subject group, scroll sideways if needed">
+    <table><caption class="sr-only">May 2026 DP Extended Essay grade distribution; Maths highlighted</caption>
+    <thead><tr><th scope="col">Subject group</th><th scope="col">Entries</th><th scope="col">No grade</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">A or B</th></tr></thead><tbody><tr class="math-row"><th scope="row">Mathematics</th><td>3,563</td><td>23</td><td>12.9%</td><td>36.8%</td><td>41.1%</td><td>9.0%</td><td>0.2%</td><td>49.8%</td></tr>
+<tr><th scope="row">Sciences</th><td>18,338</td><td>85</td><td>11.3%</td><td>36.3%</td><td>42.2%</td><td>9.9%</td><td>0.3%</td><td>47.6%</td></tr>
+<tr><th scope="row">Language and literature</th><td>21,247</td><td>152</td><td>14.4%</td><td>28.5%</td><td>40.4%</td><td>16.1%</td><td>0.6%</td><td>42.9%</td></tr>
+<tr><th scope="row">The arts</th><td>6,112</td><td>63</td><td>15.1%</td><td>27.2%</td><td>40.6%</td><td>16.0%</td><td>1.1%</td><td>42.4%</td></tr>
+<tr><th scope="row">Individuals and societies</th><td>46,251</td><td>288</td><td>10.3%</td><td>29.4%</td><td>41.1%</td><td>18.4%</td><td>0.7%</td><td>39.8%</td></tr>
+<tr><th scope="row">Interdisciplinary</th><td>2,263</td><td>15</td><td>9.2%</td><td>27.4%</td><td>44.7%</td><td>17.6%</td><td>1.1%</td><td>36.6%</td></tr>
+<tr><th scope="row">Language acquisition</th><td>6,170</td><td>20</td><td>11.5%</td><td>24.4%</td><td>44.9%</td><td>19.0%</td><td>0.1%</td><td>35.9%</td></tr>
+<tr class="total-row"><th scope="row">All EEs</th><td>103,944</td><td>646</td><td>11.7%</td><td>30.2%</td><td>41.5%</td><td>16.0%</td><td>0.6%</td><td>42.0%</td></tr>
+</tbody></table>
+   </div>
+   <div class="takeaways"><div><h3>What the results don’t tell us</h3><p>This is one session under the previous rubric. Students chose their own subjects, and the bulletin doesn’t split Maths EEs by SL/HL. The ranking doesn’t tell us that Maths is easier.</p></div>
+   <div><h3>What that means for AA SL</h3><p>SL students work to the same EE criteria as HL students. You can do a strong investigation with mathematics you’ve learned, applied to a question you haven’t seen before.</p></div></div>
+   <p class="source-note">Source: <a href="https://www.ibo.org/globalassets/new-structure/about-the-ib/dpcp-final-statistical-bulletin-may-2026_en.pdf#page=14" target="_blank" rel="noopener">IB May 2026 final statistical bulletin, PDF page 14 ↗</a>. Combined rates are calculated before rounding.</p>
+  </div>
+ </section>
+ <section class="chapter examples" id="exemplars" aria-labelledby="exemplars-title">
+  <div class="wrap">
+   <header class="heading"><p class="overline">02 / Exemplars</p><h2 id="exemplars-title">Three ways to investigate.</h2><p>Switch between the essay, examiner comments and reflection. Notice which decisions helped the writer answer the question.</p></header>
+   <div class="cases">
+    <article class="case">
+     <svg viewBox="0 0 320 176" role="img" aria-label="An irregular coast shown against two different grid scales"><rect width="320" height="176" fill="#183a43"/><path d="M-12 120 22 109 27 89 53 82 59 61 84 70 105 56 118 34 130 46 146 31 172 53 192 61 224 49 247 64 255 85 290 80 307 101 336 105v90H-12Z" fill="#61867d"/><path d="M-8 128 28 115 36 94 60 86 64 69 84 76 108 61 119 41 132 53 147 39 174 60 193 68 223 56 244 70 251 92 288 86 302 107 328 112" fill="none" stroke="#eabb76" stroke-width="2"/><path d="M67 0v176m38-176v176m38-176v176m38-176v176m38-176v176M44 56h207M44 96h207M44 136h207" opacity=".51" fill="none" stroke="#e7d3a4"/><rect x="104" y="56" width="75" height="79" fill="none" stroke="#f9d596" stroke-width="2"/><circle cx="119" cy="41" r="4" fill="#fff3c9"/><circle cx="247" cy="64" r="4" fill="#fff3c9"/></svg>
+     <div class="case-copy"><p class="overline">01 · Measurement · 17/30</p><h3>Antarctica’s coastline</h3><p><b>TL;DR:</b> The apparent roughness of a coast depends on the scale used to measure it.</p><p><b>What worked:</b> The methods generally fit the question. The writer identified limitations and reflected on what changed during the investigation.</p><p class="ask"><b>As you read:</b> Where do the measurement steps stop matching between the diagram and the table?</p><a class="compare-trigger" data-case="0" href="#reference-0">Read this exemplar <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="case">
+     <svg viewBox="0 0 320 176" role="img" aria-label="Pairings between two repeating rows illustrate one-to-one correspondence"><rect width="320" height="176" fill="#21344a"/><g fill="none" stroke="#b6b2d0" stroke-width="1.3"><path d="M50 49Q59 87 86 125M99 49Q108 87 135 125M148 49Q157 87 184 125M197 49Q206 87 233 125M246 49Q255 87 282 125"/><path d="M50 49H293M41 125H300" opacity=".36" stroke-dasharray="3 6"/></g><g fill="#73b5af"><circle cx="50" cy="49" r="9"/><circle cx="99" cy="49" r="9"/><circle cx="148" cy="49" r="9"/><circle cx="197" cy="49" r="9"/><circle cx="246" cy="49" r="9"/></g><g fill="#f5c885"><circle cx="86" cy="125" r="8"/><circle cx="135" cy="125" r="8"/><circle cx="184" cy="125" r="8"/><circle cx="233" cy="125" r="8"/><circle cx="282" cy="125" r="8"/></g></svg>
+     <div class="case-copy"><p class="overline">02 · Proof · 19/30</p><h3>Infinity and its paradoxes</h3><p><b>TL;DR:</b> The writer uses set theory to explore why familiar ideas about size stop working for infinite sets.</p><p><b>What worked:</b> The conclusions answered the research question, and the reflection gave specific examples of how the writer’s thinking developed.</p><p class="ask"><b>As you read:</b> Could you replace one borrowed example with a one-to-one pairing of your own?</p><a class="compare-trigger" data-case="1" href="#reference-1">Read this exemplar <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="case">
+     <svg viewBox="0 0 320 176" role="img" aria-label="Different roof profiles with the same start and end points"><rect width="320" height="176" fill="#213e43"/><g fill="none" stroke="#759f93" stroke-width="1" opacity=".5"><path d="M38 29v116h244M38 52h244M38 82h244M38 113h244M98 29v116M158 29v116M218 29v116"/></g><path d="M46 37C75 106 153 136 273 137" fill="none" stroke="#fbca82" stroke-width="3"/><path d="M46 37 273 137" fill="none" stroke="#e6a494" stroke-width="2" stroke-dasharray="5 5"/><path d="M46 37Q187 49 273 137" fill="none" stroke="#85c2b0" stroke-width="2"/><g fill="#f9e5b7"><circle cx="46" cy="37" r="5"/><circle cx="273" cy="137" r="5"/></g></svg>
+     <div class="case-copy"><p class="overline">03 · Modelling · 23/30</p><h3>Roof shapes and drainage</h3><p><b>TL;DR:</b> The essay compares roof profiles to ask which might drain water faster.</p><p><b>What worked:</b> The central time calculation was derived clearly, and the writer evaluated the main comparisons.</p><p class="ask"><b>As you read:</b> Which calculations answer the question, and which add complexity without helping?</p><a class="compare-trigger" data-case="2" href="#reference-2">Read this exemplar <span aria-hidden="true">↗</span></a></div>
+    </article>
+   </div>
+   <p class="case-thread"><b>Across the three:</b> the examiners valued methods that fit the question, reasoning that supported the conclusion, and reflections showing how decisions changed.</p><p class="source-note">Marks are from the accompanying 30-mark examiner commentary, not grade predictions. <a href="#references">All exemplar files in References ↓</a></p>
+  </div>
+ </section>
+ <section class="chapter wayfinder" id="wayfinder" aria-labelledby="wayfinder-title">
+  <div class="wrap way-grid">
+   <header class="heading"><p class="overline">03 / Wayfinder</p><h2 id="wayfinder-title">What would you investigate?</h2><p>Use the prompt with a partner or in your school-approved AI tool. It asks questions, helps you narrow your idea and leaves the mathematics to you.</p>
+    <ol class="steps"><li>Choose an interest.</li><li>Answer the first two or three questions.</li><li>Write down a question, a first test and one limitation.</li></ol>
+    <p class="small">Leave out names and personal information.</p>
    </header>
-   <div class="overview-grid"><div>
-    <h3>From classwork to research</h3>
-    <p>In class, the problem is usually defined for you. In an EE, you choose the question, justify a method, and explain where the answer stops being useful. The EE is a separate investigation, not a longer IA.</p>
-    <ol class="moves"><li><strong>Find a question.</strong> What would you like to compare, predict or prove?</li><li><strong>Try a small case.</strong> Draw, calculate or measure something you can explain.</li><li><strong>Test a claim.</strong> Change an assumption or check another case.</li></ol>
-   </div>
-   <div class="model-study"><figure><svg viewBox="0 0 408 240" role="img" aria-label="Two simple models make different predictions on the same data. A vertical line at the right marks where the models can be tested.">
-      <rect x="2" y="2" width="404" height="236" rx="16" fill="#1c3d33" stroke="#5aa086"/>
-      <path d="M35 63H372M35 100H372M35 137H372M35 174H372M100 37V195M165 37V195M230 37V195M295 37V195M360 37V195" stroke="#365d4d"/>
-      <path d="M35 40V195H373" fill="none" stroke="#c5e4d3" stroke-width="2"/>
-      <path d="M48 170Q200 167 354 57" fill="none" stroke="#9ce4bf" stroke-width="4"/>
-      <path d="M48 181L354 105" fill="none" stroke="#ffcb83" stroke-width="3" stroke-dasharray="8 6"/>
-      <path d="M322 37V193" stroke="#c5e4d3" stroke-dasharray="3 5"/>
-      <g fill="#f8fff9"><circle cx="70" cy="168" r="4"/><circle cx="118" cy="166" r="4"/><circle cx="167" cy="152" r="4"/><circle cx="214" cy="139" r="4"/><circle cx="261" cy="118" r="4"/><circle cx="322" cy="90" r="5"/></g>
-      <g font-family="system-ui,sans-serif" font-weight="600" font-size="12" fill="#d9f3e5"><text x="37" y="25">The same data, two possible models</text><text x="275" y="216">Held-out reading</text><text x="42" y="211">Time →</text><text x="293" y="67" fill="#9ce4bf">A</text><text x="337" y="134" fill="#ffcb83">B</text></g>
-    </svg></figure><p>Fit both models to the points left of the dashed line. At the held-out point, which prediction is closer? What would you check before trusting either model further ahead?</p></div></div>
-   <div class="stat-line" aria-label="Global Mathematics EE results, May 2026"><div><strong>3,563</strong><span>Maths EE entries · 3.4% of all entries</span></div><div><strong>49.8%</strong><span>A or B among graded Maths EEs · 42.0% overall</span></div><div><strong>1st</strong><span>A/B share across seven reporting groups</span></div></div>
-   <p class="data-note">May 2026 used the previous assessment criteria. The IB didn’t split these results by SL/HL, and students chose their subjects. That means this isn’t a comparison of difficulty.</p>
-   <details class="drawer"><summary>Global grades and full breakdown</summary><div class="drawer-body data-drawer"><p>For A alone, Maths ranked third, behind the arts and language and literature.</p><div class="cols">
-  <div class="metric"><span class="number">3,563</span><p>Maths EEs recorded, <strong>3.4%</strong> of 103,944 EE entries. Of these, 3,540 received a grade.</p></div>
-  <div class="metric"><span class="number">49.8%</span><p>of graded Maths EEs received an <strong>A or B</strong>, versus 42.0% across all graded EEs.</p></div>
-  <div class="metric"><span class="number">1st of 7</span><p>by share of <strong>A or B</strong>. Maths was <strong>3rd of 7 for A alone</strong>, behind the arts and language and literature.</p></div>
-</div>
-<h3>A or B by subject group</h3>
-<div class="graph" aria-label="Percentage of graded essays awarded A or B; the scale runs from 0 to 100 percent">
-  <span>Mathematics</span><span class="track" aria-hidden="true"><b style="--share:49.8%"></b></span><strong>49.8%</strong>
-  <span>Sciences</span><span class="track" aria-hidden="true"><b style="--share:47.6%"></b></span><strong>47.6%</strong>
-  <span>Language and literature</span><span class="track" aria-hidden="true"><b style="--share:42.9%"></b></span><strong>42.9%</strong>
-  <span>The arts</span><span class="track" aria-hidden="true"><b style="--share:42.4%"></b></span><strong>42.4%</strong>
-  <span>Individuals and societies</span><span class="track" aria-hidden="true"><b style="--share:39.8%"></b></span><strong>39.8%</strong>
-  <span>Interdisciplinary</span><span class="track" aria-hidden="true"><b style="--share:36.6%"></b></span><strong>36.6%</strong>
-  <span>Language acquisition</span><span class="track" aria-hidden="true"><b style="--share:35.9%"></b></span><strong>35.9%</strong>
-  <span>All EEs</span><span class="track" aria-hidden="true"><b style="--share:42.0%"></b></span><strong>42.0%</strong>
-</div>
-<details><summary>See the complete A–E breakdown and cohort sizes</summary>
-<div class="stats-table" tabindex="0" role="region" aria-label="Full grade table, scroll sideways if needed"><table>
-<caption>May 2026 · share of essays awarded each grade</caption>
-<thead><tr><th scope="col">Group</th><th scope="col">Graded</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">A/B</th><th scope="col">No grade</th></tr></thead>
-<tbody>
-<tr><th scope="row">Mathematics</th><td>3,540</td><td>12.9%</td><td>36.8%</td><td>41.1%</td><td>9.0%</td><td>0.2%</td><td>49.8%</td><td>23</td></tr>
-<tr><th scope="row">Sciences</th><td>18,253</td><td>11.3%</td><td>36.3%</td><td>42.2%</td><td>9.9%</td><td>0.3%</td><td>47.6%</td><td>85</td></tr>
-<tr><th scope="row">Language and literature</th><td>21,095</td><td>14.4%</td><td>28.5%</td><td>40.4%</td><td>16.1%</td><td>0.6%</td><td>42.9%</td><td>152</td></tr>
-<tr><th scope="row">The arts</th><td>6,049</td><td>15.1%</td><td>27.2%</td><td>40.6%</td><td>16.0%</td><td>1.1%</td><td>42.4%</td><td>63</td></tr>
-<tr><th scope="row">Individuals and societies</th><td>45,963</td><td>10.3%</td><td>29.4%</td><td>41.1%</td><td>18.4%</td><td>0.7%</td><td>39.8%</td><td>288</td></tr>
-<tr><th scope="row">Interdisciplinary</th><td>2,248</td><td>9.2%</td><td>27.4%</td><td>44.7%</td><td>17.6%</td><td>1.1%</td><td>36.6%</td><td>15</td></tr>
-<tr><th scope="row">Language acquisition</th><td>6,150</td><td>11.5%</td><td>24.4%</td><td>44.9%</td><td>19.0%</td><td>0.1%</td><td>35.9%</td><td>20</td></tr>
-<tr><th scope="row">All EEs</th><td>103,298</td><td>11.7%</td><td>30.2%</td><td>41.5%</td><td>16.0%</td><td>0.6%</td><td>42.0%</td><td>646</td></tr>
-</tbody></table></div>
-<p>Maths counts: 458 A, 1,304 B, 1,454 C, 318 D, 6 E and 23 with no grade. Percentages use graded essays only, rounded to one decimal; combined shares are calculated before rounding.</p></details>
-<div class="callout"><h3>What the table cannot tell you</h3><p>This is one session under the pre-2027 criteria. The bulletin does not split EE results by SL/HL or AA/AI; the students who choose Maths may differ from those who choose other subjects. It does not show that Maths is easier or predict your grade.</p></div>
-<p><a href="./documents/dpcp-final-statistical-bulletin-may-2026_en.pdf#page=14">Source: IB May 2026 final statistical bulletin, “DP extended essay”</a>.</p></div></details>
-   <details class="drawer"><summary>Six research questions to adapt</summary><div class="drawer-body"><div class="cols">
-  <article class="card"><span class="tag">Model · functions and statistics</span><h3>Predict when a room cools down</h3><p><strong>Question:</strong> Which of a linear and an exponential model better predicts a classroom’s cooling over 40 minutes?</p><p><strong>First move:</strong> Collect timestamped temperatures. Fit on early readings, then compare errors on readings you kept aside.</p></article>
-  <article class="card"><span class="tag">Compare · probability</span><h3>Design a fair dice rule</h3><p><strong>Question:</strong> How does replacing one die with the sum of two dice change the fairness of a race game with a fixed board?</p><p><strong>First move:</strong> Define fairness. Compare theoretical chances in a small version before simulating a longer game.</p></article>
-  <article class="card"><span class="tag">Optimize · geometry and algebra</span><h3>Design a tray with less waste</h3><p><strong>Question:</strong> How does the required wall height change the largest tray volume obtainable from one A4 sheet?</p><p><strong>First move:</strong> Draw the net, derive the volume and its valid domain, then compare solutions under different height constraints.</p></article>
-  <article class="card"><span class="tag">Measure · scaling and geometry</span><h3>Measure an irregular outline</h3><p><strong>Question:</strong> How does measurement scale affect a grid-based estimate of a mapped shoreline?</p><p><strong>First move:</strong> Fix the map and scale range. Test the method on a straight line before interpreting the shoreline.</p></article>
-  <article class="card"><span class="tag">Prove · patterns and reasoning</span><h3>Find a winning strategy</h3><p><strong>Question:</strong> For a game where players remove one, two or three counters, which starting positions guarantee a win, and how does a rule change affect them?</p><p><strong>First move:</strong> Work backwards through small cases, prove the repeating pattern, then change one rule.</p></article>
-  <article class="card"><span class="tag">Evaluate · data and sampling</span><h3>Compare a sports metric</h3><p><strong>Question:</strong> Which measure of recent performance better predicts the next five matches for one team in one season?</p><p><strong>First move:</strong> Find raw match-by-match data and define how you will judge a good prediction before comparing measures.</p></article>
-</div>
-<div class="callout"><h3>Make the title shorter than the question.</h3><p><strong>Topic:</strong> Basketball. <strong>Working title:</strong> Free-throw consistency under fatigue. <strong>Research question:</strong> How does the spread in landing positions differ between fresh and fatigued attempts for one player under the same conditions? Pilot the measurements before committing to a model or a statistical test.</p></div></div></details>
+   <div class="prompt"><div class="prompt-head"><h3>Exploration prompt</h3><div><button type="button" id="copy-prompt" hidden>Copy</button><a href="./documents/maths-ee-wayfinder-prompt.txt" download>Download .txt</a></div></div><p id="copy-status" role="status"></p><pre id="ee-prompt">Act as a Maths Extended Essay exploration coach for an IB Mathematics: Analysis and Approaches SL student. Ask one short question at a time and wait. Help me think; don’t supply answers, choose a title, do calculations or write my work.
+
+Start with my interests, inside or outside maths. Ask what I could measure, compare, predict, optimize or prove. If I get stuck, give a small cue, a simpler case, or a choice of up to three directions.
+
+Ask what AA SL maths I already know and why a particular idea might fit. Help me narrow the question to one setting and plan a one-hour pilot: a few raw measurements, one diagram, a hand-worked example or a proof of a special case.
+
+Ask how I’d tell if the approach works and what might make it fail. Don’t invent data, sources or examiner advice. At the end, ask me to state my tentative question, why the maths fits, my first test, one limitation, and what I want to discuss with my supervisor.</pre></div>
   </div>
  </section>
-
- <div class="fold-stage scene" data-scene="archive" aria-hidden="true">
-  <div class="fold-sticky"><svg class="fallback-paper" viewBox="0 0 720 440"><use href="#paper-mark"/></svg><p>02 <span></span> The exemplars</p></div>
- </div>
- <section id="exemplars" class="chapter archive" aria-labelledby="exemplars-title">
+ <section class="chapter references" id="references" aria-labelledby="references-title">
   <div class="wrap">
-   <header class="chapter-heading"><p class="eyebrow">02 · Exemplars</p><h2 id="exemplars-title">Read with the examiner.</h2><p class="lede">Three investigations, three different lessons about what makes the mathematics convincing.</p></header>
-   <div class="archive-grid" id="archive-grid">
-    <div class="case-menu" id="case-menu" aria-label="Choose an exemplar">
-     <details open data-case="0"><summary><span class="case-num">01</span><span>Antarctica’s coastline<small>Measurement · 17/30</small></span></summary><p>Check whether the table and diagram actually use the same step size. Try the method on a familiar shape first.</p></details>
-     <details data-case="1"><summary><span class="case-num">02</span><span>Infinity and its paradoxes<small>Proof · 19/30</small></span></summary><p>One paradox would leave more time to reason. Invent your own example of a one-to-one correspondence.</p></details>
-     <details data-case="2"><summary><span class="case-num">03</span><span>Roof shapes and drainage<small>Modelling · 23/30</small></span></summary><p>The early derivation earns its place. Ask which later sections actually address the question.</p></details>
-    </div>
-    <div class="case-view" id="case-view" hidden>
-     <h3 id="case-label" class="sr-only" aria-live="polite">Antarctica’s coastline</h3>
-     <p class="viewer-controls" id="viewer-controls" aria-label="PDF preview"><button type="button" aria-pressed="true" data-view="essay" class="quiet">Essay</button><button type="button" aria-pressed="false" data-view="feedback" class="quiet">Examiner</button></p>
-     <div class="pair" id="pair" data-view="essay">
-      <article data-kind="essay"><header><strong>Essay</strong><a id="essay-open" target="_blank" rel="noopener">Open ↗</a><a id="essay-download" download>Download</a></header><iframe id="essay-frame" title="Student essay" loading="lazy"></iframe></article>
-      <article data-kind="feedback"><header><strong>Examiner comments</strong><a id="feedback-open" target="_blank" rel="noopener">Open ↗</a><a id="feedback-download" download>Download</a></header><iframe id="feedback-frame" title="Examiner comments" loading="lazy"></iframe></article>
-     </div>
-     <p class="archive-links"><a id="reflection-open" target="_blank" rel="noopener">Reflection ↗</a><a id="reflection-download" download>Download reflection</a><span>PDF preview depends on your browser.</span></p>
-    </div>
-   </div>
-   <div class="archive-footer"><small>Marks are from the accompanying 30-mark commentary, not grade predictions.</small><details><summary>All three sets of PDF links</summary><ul>
-<li>Antarctica: <a href="./documents/EE_mathe_example01_en.pdf">essay</a> · <a href="./documents/EE_mathe_example01_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF01_en.pdf">reflection</a></li>
-<li>Infinity: <a href="./documents/EE_mathe_example02_en.pdf">essay</a> · <a href="./documents/EE_mathe_example02_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF02_en.pdf">reflection</a></li>
-<li>Roof drainage: <a href="./documents/EE_mathe_example03_en.pdf">essay</a> · <a href="./documents/EE_mathe_example03_assessed_en.pdf">comments</a> · <a href="./documents/EE_mathe_RPF03_en.pdf">reflection</a></li>
-</ul></details></div>
-  </div>
- </section>
-
- <div class="fold-stage scene" data-scene="prompt" aria-hidden="true">
-  <div class="fold-sticky"><svg class="fallback-paper" viewBox="0 0 720 440"><use href="#paper-mark"/></svg><p>03 <span></span> Your own question</p></div>
- </div>
- <section id="wayfinder" class="chapter wayfinder" aria-labelledby="wayfinder-title">
-  <div class="wrap prompt-grid">
-   <header class="chapter-heading"><p class="eyebrow">03 · Wayfinder</p><h2 id="wayfinder-title">Follow your curiosity.</h2><p class="lede">A conversation that asks you one question at a time. It helps you connect an interest to maths you can explain. It won’t choose a title, do the calculations or write the essay for you.</p></header>
-   <div class="prompt-sheet">
-    <h3>Try it in eight minutes</h3>
-    <ol class="moves"><li><strong>2 min.</strong> Choose something you’re curious about.</li><li><strong>4 min.</strong> Answer the first two or three prompts in a school-approved AI tool or with a partner. You can finish the interview later.</li><li><strong>2 min.</strong> Write a tentative question, a small test and one limitation.</li></ol>
-    <p class="prompt-actions" id="prompt-actions" hidden><button class="solid" id="copy-prompt" type="button">Copy prompt</button><button class="quiet" id="download-prompt" type="button">Download .txt</button></p>
-    <span class="status" id="copy-status" role="status"></span>
-    <details class="drawer"><summary>Read the prompt</summary><pre id="ee-prompt" class="prompt-text">Act as a Maths Extended Essay exploration coach for an IB Mathematics: Analysis and Approaches SL student. Help me decide if a Maths EE is a good fit. Do not assume I need HL maths. Ask one short question at a time and wait for my answer. Be encouraging but probing. Don’t give me the answer, choose my topic, write my final question, or do the calculation for me. If I get stuck, give me a small cue or a simpler case to try, then ask me to explain my reasoning.
-
-Start by asking what I enjoy, notice or disagree about, inside or outside maths. Then ask what I could count, measure, predict, compare, optimize or prove about one of those things. If I am stuck, offer at most three different kinds of direction and let me choose. Distinguish a modelling investigation, a data investigation and a mathematical argument where useful.
-
-Before you suggest any working title, ask me to explain what the maths would do. Ask a follow-up that reveals a choice, an assumption or a possible counterexample. Then help me narrow the scope to one object, population or setting. Ask what I have already studied in AA SL. Help me connect a relevant idea I can explain (for example functions, geometry, probability, statistics or rates of change) to a situation I have not seen in class. Ask why that idea fits rather than handing me a method. Don’t recommend a complicated method just because it sounds impressive.
-
-Help me plan a one-hour pilot using a tiny dataset, a hand-worked case, a diagram or a short proof attempt. Ask how I would tell if the method works and what might make the question unworkable. Do not invent data, sources or examiner advice. Don’t write the EE for me.
-
-End by asking me to state, in my own words: my tentative research question, the maths I would use and why, my first pilot task, one limitation, and what I want to discuss with my supervisor.</pre></details>
-    <details class="drawer"><summary>Reflection form and IB guidance</summary><div class="drawer-body"><p>The supplied <strong>Reflection and progress form</strong> is for May/November 2027 onward. It records three formal sessions, ending with the viva voce. After that, write a reflective statement of no more than 500 words. Download the form and open it in a PDF reader that supports filling PDF forms.</p>
-<p class="actions"><a class="button" href="./documents/ee%20reflection%20form.pdf" download>Download blank reflection form</a><a class="button" href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Maths EE subject guidance ↗</a></p></div></details>
-    <p class="data-note">Leave out names, school records and other personal information.</p>
-   </div>
+   <header class="heading"><p class="overline">04 / References</p><h2 id="references-title">Keep reading.</h2></header>
+   <div class="reference-grid"><div><h3>Statistics, guidance and prompt</h3><ul>
+    <li><a href="./documents/dpcp-final-statistical-bulletin-may-2026_en.pdf" download>IB May 2026 statistical bulletin (.pdf)</a></li><li><a href="./documents/ee%20reflection%20form.pdf" download>Blank Reflection and progress form (.pdf)</a></li>
+    <li><a href="https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Extended Essay guide: Mathematics ↗</a></li>
+    <li><a href="./documents/maths-ee-wayfinder-prompt.txt" download>Wayfinder prompt (.txt)</a></li>
+   </ul></div><div><h3>Assessed examples</h3><ul class="pack-list"><li id="reference-0"><b>Antarctica’s coastline</b><div><a href="./documents/EE_mathe_example01_en.pdf" download>Essay</a><a href="./documents/EE_mathe_example01_assessed_en.pdf" download>Examiner comments</a><a href="./documents/EE_mathe_RPF01_en.pdf" download>Reflection</a></div></li>
+<li id="reference-1"><b>Infinity and its paradoxes</b><div><a href="./documents/EE_mathe_example02_en.pdf" download>Essay</a><a href="./documents/EE_mathe_example02_assessed_en.pdf" download>Examiner comments</a><a href="./documents/EE_mathe_RPF02_en.pdf" download>Reflection</a></div></li>
+<li id="reference-2"><b>Roof shapes and drainage</b><div><a href="./documents/EE_mathe_example03_en.pdf" download>Essay</a><a href="./documents/EE_mathe_example03_assessed_en.pdf" download>Examiner comments</a><a href="./documents/EE_mathe_RPF03_en.pdf" download>Reflection</a></div></li></ul>
+   </div></div>
   </div>
  </section>
 </main>
-<footer class="wrap footer"><a href="../../../#extended-essay">← Math Materials</a><a href="#cover">Back to top ↑</a></footer>
-<script>
-(() => {
+<dialog class="reviewer" id="reviewer" aria-labelledby="reader-title">
+ <header class="reader-head"><div><p class="overline">Exemplar comparison</p><h2 id="reader-title">Essay and feedback</h2></div><form method="dialog"><button>Close <span aria-hidden="true">×</span></button></form></header>
+ <div class="reader-tools"><div class="reader-tabs" role="tablist" aria-label="Exemplar documents">
+  <button type="button" id="reader-tab-essay" role="tab" aria-controls="reader-sheet" aria-selected="true" data-doc="essay">Essay</button>
+  <button type="button" id="reader-tab-comments" role="tab" aria-controls="reader-sheet" aria-selected="false" tabindex="-1" data-doc="comments">Examiner comments</button>
+  <button type="button" id="reader-tab-reflection" role="tab" aria-controls="reader-sheet" aria-selected="false" tabindex="-1" data-doc="reflection">Reflection</button>
+ </div><a id="reader-open" target="_blank" rel="noopener">Open PDF ↗</a></div>
+ <article id="reader-sheet" role="tabpanel" aria-labelledby="reader-tab-essay"><iframe id="reader-preview" title="Student essay PDF"></iframe></article>
+</dialog>
+<footer class="wrap footer"><a href="../../../#extended-essay">← Math Materials</a><div class="theme" id="theme-control" role="group" aria-label="Colour theme" hidden><button data-theme-pick="system" type="button">System</button><button data-theme-pick="light" type="button">Light</button><button data-theme-pick="dark" type="button">Dark</button></div><a href="#cover">Back to top ↑</a></footer>
+<script>(() => {
   const root=document.documentElement;
-  const theme=document.querySelector("#theme-choice");
-  theme.value=root.dataset.theme||"system";
-  document.querySelector("#theme-control").hidden=false;
-  theme.addEventListener("change",()=>{
-    if(theme.value==="system")delete root.dataset.theme;
-    else root.dataset.theme=theme.value;
-    try{if(theme.value==="system")localStorage.removeItem("maths-ee-theme");else localStorage.setItem("maths-ee-theme",theme.value);}catch{}
-  });
-
-  const chapterLinks=Array.from(document.querySelectorAll(".masthead nav a"));
-  const chapters=chapterLinks.map(a=>document.querySelector(a.hash));
-  const bar=document.querySelector("#progress-bar");
-  let pending=false;
-  const update=()=>{
-    pending=false;
-    const y=scrollY,max=Math.max(1,root.scrollHeight-innerHeight);
-    bar.style.transform="scaleX("+Math.max(0,Math.min(1,y/max))+")";
-    let active=0;
-    chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.37)active=i;});
-    chapterLinks.forEach((a,i)=>{if(i===active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+  const buttons=[...document.querySelectorAll('[data-theme-pick]')];
+  const setTheme=(choice,remember)=>{
+    if(choice==='system')delete root.dataset.theme;
+    else root.dataset.theme=choice;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themePick===choice)));
+    if(remember)try{if(choice==='system')localStorage.removeItem('maths-ee-theme');else localStorage.setItem('maths-ee-theme',choice)}catch{}
   };
-  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update);}};
-  addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);schedule();
-
-  const panels=Array.from(document.querySelectorAll("[data-case]"));
-  const view=document.querySelector("#case-view");
-  const label=document.querySelector("#case-label");
-  const pair=document.querySelector("#pair");
-  const previews=Array.from(document.querySelectorAll("[data-view]")).filter(el=>el.tagName==="BUTTON");
-  const names=["Antarctica’s coastline","Infinity and its paradoxes","Roof shapes and drainage"];
-  let current=0, loaded=false, loadedId=-1;
-  function preview(kind){
-    pair.dataset.view=kind;
-    previews.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===kind)));
+  document.querySelector('#theme-control').hidden=false;
+  buttons.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themePick,true)));
+  setTheme(root.dataset.theme||'system',false);
+  const links=[...document.querySelectorAll('.mast nav a')],chapters=links.map(a=>document.querySelector(a.hash)),bar=document.querySelector('#reading-progress');
+  let frame=0;
+  function update(){
+    frame=0;
+    let i=0;
+    chapters.forEach((chapter,j)=>{if(chapter.getBoundingClientRect().top<innerHeight*.36)i=j});
+    links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    bar.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight)))+')';
   }
-  function select(index){
-    const different=index!==current;
-    current=index;
-    panels.forEach((p,i)=>{p.open=i===index;});
-    label.textContent=names[index];
-    if(different)preview("essay");
-    const n=String(index+1).padStart(2,"0");
-    const files={essay:"./documents/EE_mathe_example"+n+"_en.pdf",feedback:"./documents/EE_mathe_example"+n+"_assessed_en.pdf",reflection:"./documents/EE_mathe_RPF"+n+"_en.pdf"};
-    for(const [kind,url] of Object.entries(files)){
-      document.querySelector("#"+kind+"-open").href=url;
-      document.querySelector("#"+kind+"-download").href=url;
-      const frame=document.querySelector("#"+kind+"-frame");
-      if(frame&&loaded&&loadedId!==index){frame.src=url+"#navpanes=0&view=FitH";frame.title=(kind==="essay"?"Essay":"Examiner comments")+": "+names[index];}
-    }
-    if(loaded)loadedId=index;
+  const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+  const aliases={'#start':'#overview','#grades':'#overview','#topics':'#overview','#examples':'#exemplars','#try':'#wayfinder','#reflect':'#references'};
+  function legacy(){const newId=aliases[location.hash];if(newId)requestAnimationFrame(()=>document.querySelector(newId).scrollIntoView({block:'start'}))}
+  addEventListener('hashchange',legacy);legacy();
+  const compare=document.querySelector('#reviewer');
+  const titles=['Antarctica’s coastline','Infinity and its paradoxes','Roof shapes and drainage'];
+  const docTabs=[...compare.querySelectorAll('[role=tab]')],pdf=compare.querySelector('#reader-preview');
+  let lastTrigger=null, currentCase=0;
+  function openDocument(i,focus){
+    const tab=docTabs[i];
+    const n=String(currentCase+1).padStart(2,'0');
+    const candidates=['./documents/EE_mathe_example'+n+'_en.pdf','./documents/EE_mathe_example'+n+'_assessed_en.pdf','./documents/EE_mathe_RPF'+n+'_en.pdf'];
+    docTabs.forEach((el,j)=>{el.setAttribute('aria-selected',String(i===j));el.tabIndex=i===j?0:-1;});
+    compare.querySelector('#reader-sheet').setAttribute('aria-labelledby',tab.id);
+    compare.querySelector('#reader-open').href=candidates[i];
+    pdf.title=tab.textContent.trim()+' — '+titles[currentCase];
+    pdf.src=candidates[i]+'#navpanes=0&view=FitH';
+    if(focus)tab.focus();
   }
-  view.hidden=false;select(0);
-  const observer=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){loaded=true;select(current);observer.disconnect();}
-  },{rootMargin:"550px 0px"});
-  observer.observe(view);
-  panels.forEach((p,i)=>p.querySelector("summary").addEventListener("click",e=>{e.preventDefault();loaded=true;select(i);}));
-  previews.forEach(b=>b.addEventListener("click",()=>preview(b.dataset.view)));
-
-  const prompt=document.querySelector("#ee-prompt");
-  const copyStatus=document.querySelector("#copy-status");
-  document.querySelector("#prompt-actions").hidden=false;
-  document.querySelector("#copy-prompt").addEventListener("click",async()=>{
-    try{
-      if(!navigator.clipboard)throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(prompt.textContent.trim());
-      copyStatus.textContent="Copied.";
-    }catch{
-      prompt.closest("details").open=true;
-      const range=document.createRange();range.selectNodeContents(prompt);
-      const selected=getSelection();selected.removeAllRanges();selected.addRange(range);
-      copyStatus.textContent="Prompt selected. Use your browser’s Copy command.";
-    }
+  docTabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>openDocument(i,false));
+    tab.addEventListener('keydown',event=>{
+      const commands={ArrowRight:(i+1)%docTabs.length,ArrowLeft:(i+docTabs.length-1)%docTabs.length,Home:0,End:docTabs.length-1};
+      if(commands[event.key]===undefined)return;
+      event.preventDefault();openDocument(commands[event.key],true);
+    });
   });
-  document.querySelector("#download-prompt").addEventListener("click",()=>{
-    const url=URL.createObjectURL(new Blob([prompt.textContent.trim()+"\n"],{type:"text/plain;charset=utf-8"}));
-    const a=document.createElement("a");a.href=url;a.download="maths-ee-wayfinder-prompt.txt";
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-    copyStatus.textContent="Prompt download started.";
+  document.querySelectorAll('.compare-trigger').forEach(a=>a.addEventListener('click',event=>{
+    if(typeof compare.showModal!=='function'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();lastTrigger=a;currentCase=Number(a.dataset.case);
+    document.querySelector('#reader-title').textContent=titles[currentCase];
+    compare.showModal();openDocument(0,true);
+  }));
+  compare.addEventListener('close',()=>{pdf.removeAttribute('src');lastTrigger?.focus();});
+  const copy=document.querySelector('#copy-prompt'),prompt=document.querySelector('#ee-prompt'),status=document.querySelector('#copy-status');
+  copy.hidden=false;
+  copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(prompt.textContent.trim());status.textContent='Copied.'}
+    catch{const range=document.createRange();range.selectNodeContents(prompt);const s=getSelection();s.removeAllRanges();s.addRange(range);status.textContent='Prompt selected. Use your browser’s Copy command.';}
   });
-
-  const overviewDrawers=document.querySelectorAll("#overview .drawer");
-  const reflectionDrawer=document.querySelectorAll("#wayfinder .drawer")[1];
-  const oldAnchors={"#start":chapters[0],"#grades":overviewDrawers[0],"#topics":overviewDrawers[1],"#examples":chapters[1],"#try":chapters[2],"#reflect":reflectionDrawer};
-  const redirectLegacy=()=>{
-    const el=oldAnchors[location.hash];
-    if(!el)return;
-    if(el.tagName==="DETAILS")el.open=true;
-    requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));
-  };
-  addEventListener("hashchange",redirectLegacy);redirectLegacy();
-})();
-</script>
-<script type="module">
-const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-if(!reduce.matches&&typeof WebGL2RenderingContext!=="undefined"){
+})();</script><script type="module">const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+if(!reduce.matches&&typeof WebGL2RenderingContext!=='undefined'){
   try{
-    const THREE=await import("./vendor/three/three.module.min.js");
-    if(!reduce.matches)paperStory(THREE);
-  }catch{
-    // The full guide remains usable and the inline illustration stays visible.
-  }
+    const T=await import('./vendor/three/three.module.min.js');
+    const holder=document.querySelector('.cover-art'),image=holder.querySelector('img'),canvas=holder.querySelector('canvas');
+    await image.decode();
+    if(!reduce.matches)runAtlas(T,holder,image,canvas);
+  }catch{/* Retain the illustrated SVG. */}
 }
-function paperStory(T){
-  const host=document.querySelector("#paper-world");
-  const cover=document.querySelector("#cover");
-  const scenes=Array.from(document.querySelectorAll("[data-scene]"));
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
-  const scene=new T.Scene(),camera=new T.OrthographicCamera(-7,7,3.6,-3.6,.1,80);
-  const canvas=renderer.domElement;canvas.setAttribute("aria-hidden","true");
-  renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
-  camera.position.set(0,0,18);camera.lookAt(0,0,0);
-  scene.add(new T.HemisphereLight(0xfff1e2,0x876257,2.04));
-  const light=new T.DirectionalLight(0xffe4c9,1.58);light.position.set(-4,6,8);scene.add(light);
-  const bounce=new T.DirectionalLight(0xffe9da,.52);bounce.position.set(2,-5,4);scene.add(bounce);
-
-  const rig=new T.Group(),sheet=new T.Group(),extras=new T.Group();
-  scene.add(rig);rig.add(sheet,extras);
-  const hinge=[],tabs=[];
-  const width=1.01;
-  const heights=[.63,1.02,1.27,1.27,1.02,.63];
-  const palette=[0xd08771,0xf3bca6,0xc2543e,0xa93a2a,0xe4a48a];
-  const back=[0xb9513b,0xd07157,0x963927,0x803222,0xbd664c];
-  const paper=color=>new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.91});
-  const strokes=new T.LineBasicMaterial({color:0x592f23,transparent:true,opacity:.32});
-  let parent=sheet;
-  function facets(vertices,inks){
-    const geometry=new T.BufferGeometry();
-    geometry.setAttribute("position",new T.Float32BufferAttribute(vertices.flat(2),3));
-    geometry.computeVertexNormals();
-    for(let i=0;i<vertices.length;i++)geometry.addGroup(i*3,3,i);
-    return new T.Mesh(geometry,inks);
+function runAtlas(T,holder,image,canvas){
+  const render=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+  render.setClearColor(0x000000,0);
+  render.setPixelRatio(Math.min(devicePixelRatio||1,1.55));
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-4.5,4.5,3,-3,.1,24);
+  camera.position.z=9;
+  const ink=new T.Group();scene.add(ink);
+  const gold=0xffd287;
+  for(const [x,y,rad] of [[.23,.13,.05],[-.67,.08,.046],[1.18,.62,.05],[1.54,1.05,.04],[-1.12,-.38,.035]]){
+    const glint=new T.Mesh(new T.RingGeometry(rad,rad+.012,32),new T.MeshBasicMaterial({color:gold,transparent:true,opacity:.62,side:T.DoubleSide,depthWrite:false}));
+    glint.position.set(x,y,.56);ink.add(glint);
   }
-  function lines(points,mat=strokes){
-    return new T.LineSegments(new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p))),mat);
-  }
-  for(let i=0;i<5;i++){
-    const leaf=new T.Group();
-    leaf.position.x=i?width:-width*2.5;
-    parent.add(leaf);parent=leaf;hinge.push(leaf);
-    const a=[0,-heights[i],0],b=[width,-heights[i+1],0],c=[width,heights[i+1],0],d=[0,heights[i],0];
-    const m=[width*.53,0,i%2===0?.19:-.13];
-    const p=paper(palette[i]),q=paper(back[i]);
-    leaf.add(facets([[a,b,m],[b,c,m],[c,d,m],[d,a,m]],[p,q,p,q]));
-    leaf.add(lines([a,b,b,c,c,d,d,a,d,m,m,b]));
-    // A secondary flap shares the paper edge and pivots out of the fold.
-    const fl=new T.Group();fl.position.set(0,heights[i],0);
-    const e=[0,0,0],f=[width,heights[i+1]-heights[i],0],g=[width*.56,.62,0];
-    fl.add(facets([[e,f,g]],[paper(i%2===0?0xf1ae94:0xc56751)]),lines([e,f,f,g,g,e]));
-    leaf.add(fl);tabs.push(fl);
-  }
-  const ghosted=new T.LineBasicMaterial({color:0xa35a46,transparent:true,opacity:.66});
-  const cards=[];
-  for(let i=0;i<3;i++){
-    const card=new T.Group();extras.add(card);cards.push(card);
-    const p=paper([0xf4dfce,0xf0c5ab,0xf3d5bf][i]);
-    const a=[-.43,-.59,0],b=[.43,-.59,0],c=[.43,.40,0],d=[.24,.59,0],e=[-.43,.59,0];
-    card.add(facets([[a,b,c],[a,c,d],[a,d,e]],[p,p,p]));
-    card.add(lines([a,b,b,c,c,d,d,e,e,a,[.23,.585,.004],[.23,.398,.004],[.23,.398,.004],[.425,.398,.004]],ghosted));
-    for(let line=0;line<4;line++){
-      const y=.19-line*.132;
-      card.add(lines([[-.26,y,.004],[line===3?.04:.25,y,.004]],ghosted));
-    }
-  }
-
-  const collapsed={j:[-1.08,2.25,-2.22,2.18,-2.09],f:2.7,r:[.25,-.18,-.28],scale:1.11};
-  const angled={j:[-.46,1.04,-.90,.77,-.69],f:1.2,r:[-.36,-.22,.23],scale:1.27};
-  const broad={j:[-.25,.28,-.39,.30,-.21],f:.19,r:[-.30,.23,-.12],scale:1.52};
-  const archiveClad={j:[-.8,1.9,-1.68,1.8,-1.6],f:2.3,r:[.42,-.15,-.34],scale:1.22};
-  const archiveOpen={j:[-.42,.80,-.72,.70,-.47],f:.44,r:[-.28,.08,.23],scale:1.38};
-  const noteClosed={j:[-1.16,2.39,-2.45,2.38,-2.32],f:2.74,r:[.14,.32,.28],scale:1.34};
-  const noteOpen={j:[-.19,.45,-.54,.40,-.27],f:.06,r:[.18,-.28,-.24],scale:1.55};
-  const smooth=t=>t*t*(3-2*t);
-  const clamp=t=>Math.max(0,Math.min(1,t));
-  const mix=(a,b,t)=>a+(b-a)*t;
-  const blend=(a,b,t)=>({j:a.j.map((v,i)=>mix(v,b.j[i],t)),f:mix(a.f,b.f,t),r:a.r.map((v,i)=>mix(v,b.r[i],t)),scale:mix(a.scale,b.scale,t)});
-  let w=0,h=0,halfX=7,frame=0,active=true,small=false,last=null,lastStage="",inFrame=false;
-  host.append(canvas);
-  const canRender=()=>{
+  let active=true,visible=true,ready=false,frame=0,w=0,h=0;
+  let targetScroll=0,t=0,pointerX=0,pointerY=0,sx=0,sy=0;
+  function request(){if(active&&visible&&!frame)frame=requestAnimationFrame(draw)}
+  function fit(){
     if(!active)return;
-    w=Math.round(host.clientWidth);h=Math.round(host.clientHeight);
-    if(!w||!h)return;
-    small=w<=680;halfX=3.6*w/h;
-    camera.left=-halfX;camera.right=halfX;camera.top=3.6;camera.bottom=-3.6;camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.45));
-    renderer.setSize(w,h,false);
-    schedule();
-  };
-  function schedule(){
-    if(!active||frame)return;
-    frame=requestAnimationFrame(draw);
-  }
-  function measure(){
-    const mid=h*.5+host.getBoundingClientRect().top;
-    let choice=null, score=-1, progress=0, visibleTop=0, visibleBottom=0;
-    for(const el of scenes){
-      const r=el.getBoundingClientRect();
-      const a=Math.min(r.bottom,innerHeight)-Math.max(r.top,host.getBoundingClientRect().top);
-      if(a<=0)continue;
-      const strength=a-Math.abs((r.bottom+r.top)/2-mid)*.08;
-      if(strength>score){
-        choice=el;score=strength;
-        visibleTop=Math.max(r.top,host.getBoundingClientRect().top);visibleBottom=Math.min(r.bottom,innerHeight);
-        progress=el===cover?clamp(scrollY/(r.height*.55)):clamp((mid-r.top)/Math.max(1,r.height));
-      }
-    }
-    return {stage:choice?.dataset.scene||"",t:progress,center:(visibleTop+visibleBottom)/2,span:visibleBottom-visibleTop};
+    w=holder.clientWidth;h=holder.clientHeight;
+    if(w<2||h<2)return;
+    const ratio=w/h, halfH=Math.min(3,4.5/ratio)*.967;
+    camera.left=-ratio*halfH;camera.right=ratio*halfH;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();
+    render.setSize(w,h,false);request();
   }
   function draw(){
-    frame=0;if(!active||!w||!h)return;
-    const {stage,t,center,span}=measure();
-    if(!stage){
-      host.style.visibility="hidden";last=null;lastStage="";inFrame=false;return;
-    }
-    host.style.visibility="visible";
-    host.style.opacity=String(stage==="cover"?1:clamp((span-48)/180));
-    host.dataset.scene=stage;
-    host.dataset.fold=t.toFixed(3);
-    const eased=smooth(t);
-    let base,cardSpread=0,x=0,y=0;
-    if(stage==="cover"){
-      base=t<.57?blend(angled,broad,smooth(t/.57)):blend(broad,collapsed,smooth((t-.57)/.43));
-      x=small?0:halfX*.49;y=small?-1.54:-.02;
-    }else if(stage==="archive"){
-      base=blend(archiveClad,archiveOpen,eased);
-      x=small?0:-.15;y=small?-.08:.17;cardSpread=smooth(clamp((t-.10)/.64));
-    }else{
-      base=blend(noteClosed,noteOpen,eased);
-      x=0;y=small?-.24:-.02;cardSpread=smooth(clamp((t-.16)/.60))*.65;
-    }
-    if(stage!=="cover")y+=3.6-(center-host.getBoundingClientRect().top)*7.2/h;
-    const sceneFit=stage==="cover"?1:Math.min(1,Math.max(.32,span/h*(small?2.1:1.72)));
-    const responsive=small?Math.min(stage==="cover"?.51:.61,halfX*(stage==="cover"?.30:.34)):stage==="cover"?Math.min(1,halfX/4.05):1;
-    const desired=[...base.j,base.f,...base.r,base.scale*responsive*sceneFit,x,y,cardSpread];
-    if(lastStage!==stage||!last||!inFrame)last=desired.slice();
-    lastStage=stage;inFrame=true;
-    let changed=false;
-    const p=last=last.map((v,i)=>{const d=desired[i]-v;if(Math.abs(d)<.002)return desired[i];changed=true;return v+d*.24;});
-    for(let i=0;i<5;i++){hinge[i].rotation.y=p[i];tabs[i].rotation.x=p[5]*(i%2===0?1:-1);}
-    rig.rotation.set(p[6],p[7],p[8]);rig.scale.setScalar(p[9]);rig.position.set(p[10],p[11],0);
-    extras.visible=stage!=="cover"&&p[12]>.012;
-    for(let i=0;i<cards.length;i++){
-      const c=cards[i],d=p[12],center=i-1;
-      c.visible=stage==="archive"||i===1;
-      c.position.set(center*1.38*d,stage==="prompt"?.14:.38+.77*d,.27+d*.84+i*.052);
-      c.rotation.set(-.13*d,center*.19*d,center*-.24*d);
-      c.scale.setScalar(.32+.77*d);
-    }
-    renderer.render(scene,camera);
-    document.documentElement.classList.add("paper-ready");
-    if(changed)schedule();
+    frame=0;if(!w||!h||!active||!visible)return;
+    const prev=t;t+=(targetScroll-t)*.13;sx+=(pointerX-sx)*.11;sy+=(pointerY-sy)*.11;
+    const k=Math.min(1,t*t*1.25);
+    holder.style.setProperty('--pan-x',(-sx*7).toFixed(2)+'px');
+    holder.style.setProperty('--pan-y',(-sy*5-k*15).toFixed(2)+'px');
+    holder.style.setProperty('--pan-scale',(1.015+k*.044).toFixed(4));
+    ink.rotation.z=-sx*.027+k*.13;
+    ink.position.set(-sx*.091,-sy*.063+k*.22,0);
+    for(const item of ink.children){item.scale.setScalar(.72+k*1.25);item.material.opacity=.46+(1-k)*.2}
+    render.render(scene,camera);
+    if(!ready){ready=true;canvas.hidden=false;holder.classList.add('atlas-ready')}
+    if(Math.abs(targetScroll-prev)>.002||Math.abs(pointerX-sx)>.009||Math.abs(pointerY-sy)>.009)request();
   }
+  const size=new ResizeObserver(fit);size.observe(holder);
+  const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request()});obs.observe(holder);
+  const onScroll=()=>{targetScroll=Math.min(1,Math.max(0,scrollY/Math.max(220,h*.83)));request()};
+  addEventListener('scroll',onScroll,{passive:true});
+  const opening=document.querySelector('.opening');
+  opening.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=holder.getBoundingClientRect();pointerX=Math.max(-1,Math.min(1,2*(e.clientX-b.left)/w-1));pointerY=Math.max(-1,Math.min(1,2*(e.clientY-b.top)/h-1));request()},{passive:true});
+  opening.addEventListener('pointerleave',()=>{pointerX=pointerY=0;request()},{passive:true});
   function stop(){
-    active=false;cancelAnimationFrame(frame);frame=0;
-    document.documentElement.classList.remove("paper-ready");
-    canvas.remove();
-    observer.disconnect();
+    active=false;canvas.hidden=true;holder.classList.remove('atlas-ready');
+    for(const key of ['--pan-x','--pan-y','--pan-scale'])holder.style.removeProperty(key);
+    cancelAnimationFrame(frame);size.disconnect();obs.disconnect();
   }
-  const observer=new ResizeObserver(canRender);observer.observe(host);
-  canvas.addEventListener("webglcontextlost",stop,{once:true});
-  reduce.addEventListener("change",()=>{if(reduce.matches)stop();});
-  addEventListener("scroll",schedule,{passive:true});
-  addEventListener("resize",canRender);
-  canRender();
-}
-</script>
-</body>
-</html>
+  reduce.addEventListener('change',()=>{if(reduce.matches)stop()});
+  canvas.addEventListener('webglcontextlost',stop,{once:true});
+  fit();onScroll();
+}</script>
+</body></html>
