@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Maths Extended Essay · Math Materials</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f4;--paper:#fff;--ink:#17251f;--muted:#465b50;--line:#ccd7d1;--accent:#176553;--soft:#e5f2ea;--hero:#132f29;--hero-ink:#f7fffa;--mint:#9ce4bf;--board:#e6f2eb;--grid:#bed9c9}
+@media(prefers-color-scheme:dark){:root{--bg:#101c18;--paper:#182923;--ink:#eef9f3;--muted:#b7cec3;--line:#435e52;--accent:#a1e8c2;--soft:#233d32;--hero:#17372e;--board:#1e3b30;--grid:#456b5a}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2,h3{line-height:1.08}
+h1{font-size:clamp(2.7rem,6vw,5.35rem);letter-spacing:-.065em;max-width:14ch}
+h2{font-size:clamp(1.95rem,4.2vw,3.15rem);letter-spacing:-.04em}
+h3{font-size:1.2rem;letter-spacing:-.015em}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(100% - 2rem,1200px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.6rem;font-weight:650}
+.top small{color:var(--muted);text-align:right}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);z-index:3;padding:.5rem}
+.hero{background:var(--hero);color:var(--hero-ink);padding:clamp(1.35rem,4vw,3.3rem);border-radius:1.2rem;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:2rem}
+.hero p{max-width:39ch;font-size:clamp(1rem,1.9vw,1.24rem);color:#d6eae0}.kicker{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:.65rem;color:var(--accent)}
+.hero .kicker,.hero a{color:var(--mint)}.hero figure{margin:0;max-width:480px;width:100%;justify-self:end}
+.hero svg{width:100%;height:auto;display:block}.hero figcaption{font-size:.84rem;text-align:center;color:#d6eae0;margin-top:.5rem}
+nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;position:sticky;top:0;z-index:2;padding:.8rem 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs a,.button,button{min-height:42px;padding:.54rem .87rem;border:1px solid var(--line);border-radius:.56rem;background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;font:inherit;font-weight:650;line-height:1.25;text-decoration:none;cursor:pointer}
+.tabs a[aria-selected=true],button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.panel{padding:clamp(1.15rem,4vw,2.8rem) 0 2.4rem;scroll-margin-top:8rem}
+[hidden]{display:none!important}
+.intro{max-width:73ch;color:var(--muted);margin-bottom:1.3rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.82rem;margin:1rem 0}
+.card,.callout,.metric{border:1px solid var(--line);background:var(--paper);padding:1.04rem;border-radius:.8rem}
+.card p:last-child,.callout p:last-child,.metric p:last-child{margin-bottom:0}
+.callout{background:var(--soft);margin:1rem 0}.callout p{max-width:78ch}
+.tag{display:inline-block;margin-bottom:.55rem;color:var(--accent);font-weight:750;font-size:.83rem}
+small,.muted{color:var(--muted)}.number{display:block;font-size:clamp(1.5rem,3.55vw,2.9rem);font-weight:800;line-height:1.06;letter-spacing:-.04em;color:var(--accent)}
+ol.steps{padding-left:1.35rem;max-width:74ch}li{margin-bottom:.55rem}
+details{margin-top:.55rem;border-top:1px solid var(--line);padding-top:.55rem}
+summary{cursor:pointer;font-weight:700}
+.stats-table{overflow:auto;max-width:100%;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-right:.6rem}
+.graph{display:grid;grid-template-columns:minmax(6rem,12rem) minmax(0,1fr) 3.5rem;gap:.4rem .75rem;align-items:center;max-width:700px;margin:.85rem 0}
+.track{display:block;height:1rem;background:var(--soft);border-radius:6px;overflow:hidden}.track b{display:block;width:var(--share);height:100%;background:var(--accent)}
+.graph strong{text-align:right}
+.switches,.actions{display:flex;gap:.48rem;flex-wrap:wrap;margin:.8rem 0}
+.workbench{margin-top:1.3rem}.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:.7rem;min-width:0;overflow:hidden}
+.pane header{padding:.7rem .85rem}.pane strong{font-size:1.06rem}.pane .actions{margin:.45rem 0 0}.pane a{font-size:.92rem}.pane iframe{display:block;width:100%;height:min(68vh,700px);min-height:330px;border:0;background:var(--bg)}
+.prompt-box{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;line-height:1.52;margin:.8rem 0}.phone-switch{display:none}footer{border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.91rem}
+@media(max-width:750px){.hero{grid-template-columns:1fr;gap:.8rem}.hero figure{max-width:360px;justify-self:start}.cols{grid-template-columns:1fr}.doc-grid{grid-template-columns:1fr}.phone-switch:not([hidden]){display:flex}.doc-grid[data-phone=essay] .pane[data-kind=feedback],.doc-grid[data-phone=feedback] .pane[data-kind=essay]{display:none}.tabs{position:static!important}.panel{scroll-margin-top:1rem}}
+@media(max-width:420px){.wrap{width:calc(100% - 1.2rem)}.hero{padding:1.2rem}.top small{display:none}.tabs a{font-size:.87rem;padding:.45rem .55rem}.graph{grid-template-columns:6rem minmax(0,1fr) 3.1rem;gap:.45rem;font-size:.85rem}}
+@media print{.top,.tabs,.switches,.actions,iframe,footer{display:none!important}.panel[hidden]{display:block!important}.hero{color:#000;background:#fff;border:1px solid #aaa}.hero .kicker,.hero p{color:#000}.panel{break-inside:avoid}.hero figure{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header class="wrap top"><a href="../../../#extended-essay">← Math Materials</a><small>IB Diploma Programme · Extended Essay</small></header>
+<main class="wrap" id="content">
+<div class="hero">
+  <div><span class="kicker">Start here · SL and HL</span><h1>What can I write about in Maths?</h1><p>Start with a problem you’re curious about. Choose mathematics you can explain, then use it to make and test a claim.</p><p><strong>You don’t need HL mathematics to write a Maths EE.</strong></p></div>
+  <figure>
+    <svg viewBox="0 0 408 240" role="img" aria-label="Two simple models make different predictions on the same data. A vertical line at the right marks where the models can be tested.">
+      <rect x="2" y="2" width="404" height="236" rx="16" fill="#1c3d33" stroke="#5aa086"/>
+      <path d="M35 63H372M35 100H372M35 137H372M35 174H372M100 37V195M165 37V195M230 37V195M295 37V195M360 37V195" stroke="#365d4d"/>
+      <path d="M35 40V195H373" fill="none" stroke="#c5e4d3" stroke-width="2"/>
+      <path d="M48 170Q200 167 354 57" fill="none" stroke="#9ce4bf" stroke-width="4"/>
+      <path d="M48 181L354 105" fill="none" stroke="#ffcb83" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M322 37V193" stroke="#c5e4d3" stroke-dasharray="3 5"/>
+      <g fill="#f8fff9"><circle cx="70" cy="168" r="4"/><circle cx="118" cy="166" r="4"/><circle cx="167" cy="152" r="4"/><circle cx="214" cy="139" r="4"/><circle cx="261" cy="118" r="4"/><circle cx="322" cy="90" r="5"/></g>
+      <g font-family="system-ui,sans-serif" font-weight="600" font-size="12" fill="#d9f3e5"><text x="37" y="25">The same data, two possible models</text><text x="300" y="216">Test here</text></g>
+    </svg>
+    <figcaption>It’s not enough to fit a curve. Ask where it fails.</figcaption>
+  </figure>
+</div>
+<nav class="tabs" aria-label="Guide sections">
+<a href="#start">Overview</a><a href="#topics">Topics &amp; titles</a><a href="#examples">Exemplars</a><a href="#grades">Global grades</a><a href="#try">Try it</a><a href="#reflect">Reflection</a>
+</nav>
+<section class="panel" id="start" aria-labelledby="start-title">
+<span class="kicker">01 · The decision</span><h2 id="start-title">The same criteria, not the same maths.</h2>
+<p class="intro">We see more HL students take on a Maths EE at our school. That’s a local pattern, not an IB requirement. A strong SL investigation can take maths you already know and use it somewhere unfamiliar. It makes a focused argument, explains why the method works, and tests where the result stops being useful.</p>
+<div class="cols">
+  <article class="card"><span class="tag">01 · Ask</span><h3>What do you want to find out?</h3><p>Turn a broad interest into a question you can answer by comparing, predicting, optimizing or proving something.</p></article>
+  <article class="card"><span class="tag">02 · Explain</span><h3>Could you teach your method?</h3><p>Use a small worked example. Define your variables, show the steps and justify decisions. A complicated formula by itself tells the reader very little.</p></article>
+  <article class="card"><span class="tag">03 · Test</span><h3>Where does your result stop working?</h3><p>Check a second case, change an assumption or test a prediction on new data. Tell the reader how much confidence to put in your answer.</p></article>
+</div>
+<div class="callout"><h3>How a Maths EE differs from class maths</h3><p>In AA SL we often start with a defined problem and decide how to solve it. In the EE you also define the problem: choose a useful representation, make assumptions, test a method and explain what your result means. A Maths EE is not a longer IA: it needs its own research question, sources and sustained line of argument.</p></div>
+<div class="callout"><h3>Try it as a class</h3><p>Look at the two curves above. Which one predicts better at the marked point? What extra evidence would you need before using either model to predict further ahead?</p></div>
+</section>
+<section class="panel" id="topics" aria-labelledby="topics-title">
+<span class="kicker">02 · From interest to investigation</span><h2 id="topics-title">Pick a mathematical job.</h2>
+<p class="intro">The topics below are starting points, not titles to copy. Look for a question where the mathematics, rather than the background story, does the work.</p>
+<div class="cols">
+  <article class="card"><span class="tag">Model · functions and statistics</span><h3>Predict when a room cools down</h3><p><strong>Question:</strong> Which of a linear and an exponential model better predicts a classroom’s cooling over 40 minutes?</p><p><strong>First move:</strong> Collect timestamped temperatures. Fit on early readings, then compare errors on readings you kept aside.</p></article>
+  <article class="card"><span class="tag">Compare · probability</span><h3>Design a fair dice rule</h3><p><strong>Question:</strong> How does replacing one die with the sum of two dice change the fairness of a race game with a fixed board?</p><p><strong>First move:</strong> Define fairness. Compare theoretical chances in a small version before simulating a longer game.</p></article>
+  <article class="card"><span class="tag">Optimize · geometry and algebra</span><h3>Design a tray with less waste</h3><p><strong>Question:</strong> How does the required wall height change the largest tray volume obtainable from one A4 sheet?</p><p><strong>First move:</strong> Draw the net, derive the volume and its valid domain, then compare solutions under different height constraints.</p></article>
+  <article class="card"><span class="tag">Measure · scaling and geometry</span><h3>Measure an irregular outline</h3><p><strong>Question:</strong> How does measurement scale affect a grid-based estimate of a mapped shoreline?</p><p><strong>First move:</strong> Fix the map and scale range. Test the method on a straight line before interpreting the shoreline.</p></article>
+  <article class="card"><span class="tag">Prove · patterns and reasoning</span><h3>Find a winning strategy</h3><p><strong>Question:</strong> For a game where players remove one, two or three counters, which starting positions guarantee a win, and how does a rule change affect them?</p><p><strong>First move:</strong> Work backwards through small cases, prove the repeating pattern, then change one rule.</p></article>
+  <article class="card"><span class="tag">Evaluate · data and sampling</span><h3>Compare a sports metric</h3><p><strong>Question:</strong> Which measure of recent performance better predicts the next five matches for one team in one season?</p><p><strong>First move:</strong> Find raw match-by-match data and define how you will judge a good prediction before comparing measures.</p></article>
+</div>
+<div class="callout"><h3>Make the title shorter than the question.</h3><p><strong>Topic:</strong> Basketball. <strong>Working title:</strong> Free-throw consistency under fatigue. <strong>Research question:</strong> How does the spread in landing positions differ between fresh and fatigued attempts for one player under the same conditions? Pilot the measurements before committing to a model or a statistical test.</p></div>
+</section>
+<section class="panel" id="examples" aria-labelledby="examples-title">
+<span class="kicker">03 · Read with the examiner</span><h2 id="examples-title">Three ways into a Maths EE.</h2>
+<p class="intro">Read the highlighted idea first. Then compare the essay with the examiner’s comments. The marks shown are those printed in the exemplar commentary, on the 30-mark rubric, not grade predictions.</p>
+<div class="cols" id="example-cards">
+  <article class="card"><span class="tag">01 · Measurement · 17/30</span><h3>Antarctica’s coastline</h3><p>A visual investigation into how measuring scale changes what you see. The examiner points out inconsistent step sizes and an unsupported conclusion about the effect of ice.</p><p><strong>Look for:</strong> Do the table and diagram describe the same measurements? Can you test the method on a familiar shape first?</p></article>
+  <article class="card"><span class="tag">02 · Proof and ideas · 19/30</span><h3>Infinity and its paradoxes</h3><p>The essay tackles several ideas, but the examiner suggests that one paradox would give the student more space to show their own mathematical reasoning.</p><p><strong>Look for:</strong> Can you invent your own example of a one-to-one correspondence before using a theorem?</p></article>
+  <article class="card"><span class="tag">03 · Modelling · 23/30</span><h3>Roof shapes and drainage</h3><p>The examiner values the early derivation and clear results. The later machinery adds complexity without showing enough understanding.</p><p><strong>Look for:</strong> Which comparison actually answers the question? What changes when you relax one assumption about the water?</p></article>
+</div>
+<div class="switches" id="example-switch" role="group" aria-label="Choose an exemplar" hidden>
+<button type="button" data-example="0" aria-pressed="true">Antarctica</button><button type="button" data-example="1" aria-pressed="false">Infinity</button><button type="button" data-example="2" aria-pressed="false">Roof drainage</button>
+</div>
+<div class="workbench" id="workbench" hidden>
+  <h3 id="comparison-heading" aria-live="polite">Antarctica’s coastline</h3>
+  <p class="muted">Use <strong>Open PDF</strong> if your browser doesn’t display the preview.</p>
+  <div class="switches phone-switch" role="group" aria-label="Which PDF to show on a phone"><button type="button" data-phone="essay" aria-pressed="true">Essay preview</button><button type="button" data-phone="feedback" aria-pressed="false">Examiner preview</button></div>
+  <div class="doc-grid" id="doc-grid" data-phone="essay">
+    <article class="pane" data-kind="essay"><header><strong>Student essay</strong><div class="actions"><a class="button" id="essay-open" target="_blank" rel="noopener">Open PDF ↗</a><a class="button" id="essay-download" download>Download essay</a></div></header><iframe id="essay-frame" title="Student essay PDF" loading="lazy"></iframe></article>
+    <article class="pane" data-kind="feedback"><header><strong>Examiner comments</strong><div class="actions"><a class="button" id="feedback-open" target="_blank" rel="noopener">Open PDF ↗</a><a class="button" id="feedback-download" download>Download comments</a></div></header><iframe id="feedback-frame" title="Examiner comments PDF" loading="lazy"></iframe></article>
+  </div>
+  <p class="actions"><a class="button" id="reflection-open" target="_blank" rel="noopener">Open this student’s reflection ↗</a><a class="button" id="reflection-download" download>Download reflection</a></p>
+</div>
+<details><summary>All three sets of PDF links</summary><ul>
+<li>Antarctica: <a href="../EE_mathe_example01_en.pdf">essay</a> · <a href="../EE_mathe_example01_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF01_en.pdf">reflection</a></li>
+<li>Infinity: <a href="../EE_mathe_example02_en.pdf">essay</a> · <a href="../EE_mathe_example02_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF02_en.pdf">reflection</a></li>
+<li>Roof drainage: <a href="../EE_mathe_example03_en.pdf">essay</a> · <a href="../EE_mathe_example03_assessed_en.pdf">comments</a> · <a href="../EE_mathe_RPF03_en.pdf">reflection</a></li>
+</ul></details>
+</section>
+<section class="panel" id="grades" aria-labelledby="grades-title">
+<span class="kicker">04 · What students achieved</span><h2 id="grades-title">Maths in the global results.</h2>
+<p class="intro">May 2026 global results. Maths was an uncommon EE choice, but its share of A or B grades was the highest of the six subject groups and the interdisciplinary category.</p>
+<div class="cols">
+  <div class="metric"><span class="number">3,563</span><p>Maths EEs recorded, <strong>3.4%</strong> of 103,944 EE entries. Of these, 3,540 received a grade.</p></div>
+  <div class="metric"><span class="number">49.8%</span><p>of graded Maths EEs received an <strong>A or B</strong>, versus 42.0% across all graded EEs.</p></div>
+  <div class="metric"><span class="number">1st of 7</span><p>by share of <strong>A or B</strong>. Maths was <strong>3rd of 7 for A alone</strong>, behind the arts and language and literature.</p></div>
+</div>
+<h3>A or B by subject group</h3>
+<div class="graph" aria-label="Percentage of graded essays awarded A or B; the scale runs from 0 to 100 percent">
+  <span>Mathematics</span><span class="track" aria-hidden="true"><b style="--share:49.8%"></b></span><strong>49.8%</strong>
+  <span>Sciences</span><span class="track" aria-hidden="true"><b style="--share:47.6%"></b></span><strong>47.6%</strong>
+  <span>Language and literature</span><span class="track" aria-hidden="true"><b style="--share:42.9%"></b></span><strong>42.9%</strong>
+  <span>The arts</span><span class="track" aria-hidden="true"><b style="--share:42.4%"></b></span><strong>42.4%</strong>
+  <span>Individuals and societies</span><span class="track" aria-hidden="true"><b style="--share:39.8%"></b></span><strong>39.8%</strong>
+  <span>Interdisciplinary</span><span class="track" aria-hidden="true"><b style="--share:36.6%"></b></span><strong>36.6%</strong>
+  <span>Language acquisition</span><span class="track" aria-hidden="true"><b style="--share:35.9%"></b></span><strong>35.9%</strong>
+  <span>All EEs</span><span class="track" aria-hidden="true"><b style="--share:42.0%"></b></span><strong>42.0%</strong>
+</div>
+<details><summary>See the complete A–E breakdown and cohort sizes</summary>
+<div class="stats-table" tabindex="0" role="region" aria-label="Full grade table, scroll sideways if needed"><table>
+<caption>May 2026 · share of essays awarded each grade</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Graded</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">A/B</th><th scope="col">No grade</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mathematics</th><td>3,540</td><td>12.9%</td><td>36.8%</td><td>41.1%</td><td>9.0%</td><td>0.2%</td><td>49.8%</td><td>23</td></tr>
+<tr><th scope="row">Sciences</th><td>18,253</td><td>11.3%</td><td>36.3%</td><td>42.2%</td><td>9.9%</td><td>0.3%</td><td>47.6%</td><td>85</td></tr>
+<tr><th scope="row">Language and literature</th><td>21,095</td><td>14.4%</td><td>28.5%</td><td>40.4%</td><td>16.1%</td><td>0.6%</td><td>42.9%</td><td>152</td></tr>
+<tr><th scope="row">The arts</th><td>6,049</td><td>15.1%</td><td>27.2%</td><td>40.6%</td><td>16.0%</td><td>1.1%</td><td>42.4%</td><td>63</td></tr>
+<tr><th scope="row">Individuals and societies</th><td>45,963</td><td>10.3%</td><td>29.4%</td><td>41.1%</td><td>18.4%</td><td>0.7%</td><td>39.8%</td><td>288</td></tr>
+<tr><th scope="row">Interdisciplinary</th><td>2,248</td><td>9.2%</td><td>27.4%</td><td>44.7%</td><td>17.6%</td><td>1.1%</td><td>36.6%</td><td>15</td></tr>
+<tr><th scope="row">Language acquisition</th><td>6,150</td><td>11.5%</td><td>24.4%</td><td>44.9%</td><td>19.0%</td><td>0.1%</td><td>35.9%</td><td>20</td></tr>
+<tr><th scope="row">All EEs</th><td>103,298</td><td>11.7%</td><td>30.2%</td><td>41.5%</td><td>16.0%</td><td>0.6%</td><td>42.0%</td><td>646</td></tr>
+</tbody></table></div>
+<p>Maths counts: 458 A, 1,304 B, 1,454 C, 318 D, 6 E and 23 with no grade. Percentages use graded essays only, rounded to one decimal; combined shares are calculated before rounding.</p></details>
+<div class="callout"><h3>What the table cannot tell you</h3><p>This is one session under the pre-2027 criteria. The bulletin does not split EE results by SL/HL or AA/AI; the students who choose Maths may differ from those who choose other subjects. It does not show that Maths is easier or predict your grade.</p></div>
+<p><a href="../dpcp-final-statistical-bulletin-may-2026_en.pdf#page=14">Source: IB May 2026 final statistical bulletin, “DP extended essay”</a>.</p>
+</section>
+<section class="panel" id="try" aria-labelledby="try-title">
+<span class="kicker">05 · Classroom activity</span><h2 id="try-title">Find your starting point.</h2>
+<p class="intro">Work alone or with a partner. Aim to leave with one direction worth testing, not a finished title.</p>
+<div class="cols">
+  <article class="card"><span class="tag">2 minutes</span><h3>Start with an interest</h3><p>Write down two things you are curious about. What could you count, measure, predict, compare or prove?</p></article>
+  <article class="card"><span class="tag">4 minutes</span><h3>Explore one direction</h3><p>Use the conversation prompt below, or have your partner ask the questions. Only keep a direction if the maths would answer something interesting.</p></article>
+  <article class="card"><span class="tag">2 minutes</span><h3>Leave a useful note</h3><p>Write a tentative question, the maths you might use, one thing to test and one risk. It is fine if your decision is to explore another EE subject.</p></article>
+</div>
+<details><summary>Optional conversation prompt: explore a Maths EE idea</summary>
+<p>Copy this into your school-approved AI tool, or use it as a partner interview. Don’t enter names, school records or other personal data.</p>
+<p class="actions"><button type="button" id="copy-prompt" hidden>Copy conversation prompt</button><span id="copy-status" role="status"></span></p>
+<pre class="card prompt-box" id="ee-prompt">Act as a Maths Extended Essay exploration coach for an IB Mathematics: Analysis and Approaches SL student. Help me decide if a Maths EE is a good fit. Do not assume I need HL maths. Ask one short question at a time and wait for my answer. Be encouraging but probing. Don’t give me the answer, choose my topic, write my final question, or do the calculation for me. If I get stuck, give me a small cue or a simpler case to try, then ask me to explain my reasoning.
+
+Start by asking what I enjoy, notice or disagree about, inside or outside maths. Then ask what I could count, measure, predict, compare, optimize or prove about one of those things. If I am stuck, offer at most three different kinds of direction and let me choose. Distinguish a modelling investigation, a data investigation and a mathematical argument where useful.
+
+Before you suggest any working title, ask me to explain what the maths would do. Ask a follow-up that reveals a choice, an assumption or a possible counterexample. Then help me narrow the scope to one object, population or setting. Ask what I have already studied in AA SL. Help me connect a relevant idea I can explain (for example functions, geometry, probability, statistics or rates of change) to a situation I have not seen in class. Ask why that idea fits rather than handing me a method. Don’t recommend a complicated method just because it sounds impressive.
+
+Help me plan a one-hour pilot using a tiny dataset, a hand-worked case, a diagram or a short proof attempt. Ask how I would tell if the method works and what might make the question unworkable. Do not invent data, sources or examiner advice. Don’t write the EE for me.
+
+End by asking me to state, in my own words: my tentative research question, the maths I would use and why, my first pilot task, one limitation, and what I want to discuss with my supervisor.</pre>
+</details>
+</section>
+<section class="panel" id="reflect" aria-labelledby="reflect-title">
+<span class="kicker">06 · Bring something to your supervisor</span><h2 id="reflect-title">Start with a one-hour pilot.</h2>
+<ol class="steps">
+<li><strong>Bring a question.</strong> Name your object or population, what you will vary, and how you will judge the result.</li>
+<li><strong>Do a small version.</strong> Work one example, collect a few raw measurements or prove one special case. Make a diagram or graph you can already explain.</li>
+<li><strong>Name one limitation.</strong> Tell your supervisor what didn’t work and what you’d change next.</li>
+</ol>
+<div class="callout"><h3>Reflect on decisions, not just effort.</h3><p>Before each supervisor conversation, note a decision, the evidence behind it and what you changed. In the final reflection, explain what you now do differently and where you could transfer that learning.</p></div>
+<p>The supplied <strong>Reflection and progress form</strong> is for May/November 2027 onward. It records three formal sessions, ending with the viva voce. After that, write a reflective statement of no more than 500 words. Download the form and open it in a PDF reader that supports filling PDF forms.</p>
+<p class="actions"><a class="button" href="../ee%20reflection%20form.pdf" download>Download blank reflection form</a><a class="button" href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf#page=74" target="_blank" rel="noopener">IB Maths EE subject guidance ↗</a></p>
+</section>
+</main>
+<footer class="wrap">Math Materials · IB source documents are credited to the International Baccalaureate. This teaching guide is not an IB publication.</footer>
+<script>
+(() => {
+  const nav = document.querySelector('.tabs');
+  const tabs = Array.from(nav.querySelectorAll('a'));
+  const panels = tabs.map(tab => document.querySelector(tab.getAttribute('href')));
+  const ids = panels.map(panel => panel.id);
+  const labels = ['Antarctica’s coastline', 'Infinity and its paradoxes', 'Roof shapes and drainage'];
+  const bench = document.querySelector('#workbench');
+  let loaded = null, selected = 0;
+  function setExample(index) {
+    selected = index;
+    const n = String(index + 1).padStart(2,'0');
+    const file = {
+      essay: '../EE_mathe_example' + n + '_en.pdf',
+      feedback: '../EE_mathe_example' + n + '_assessed_en.pdf',
+      reflection: '../EE_mathe_RPF' + n + '_en.pdf'
+    };
+    document.querySelector('#comparison-heading').textContent = labels[index];
+    document.querySelectorAll('[data-example]').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.example) === index)));
+    for (const [kind, url] of Object.entries(file)) {
+      document.getElementById(kind + '-open').href = url;
+      document.getElementById(kind + '-download').href = url;
+      const frame = document.getElementById(kind + '-frame');
+      if (frame && loaded !== index) {
+        frame.src = url;
+        frame.title = (kind === 'essay' ? 'Student essay' : 'Examiner comments') + ': ' + labels[index];
+      }
+    }
+    loaded = index;
+  }
+  function view(id, sync) {
+    if (!ids.includes(id)) id = 'start';
+    tabs.forEach((tab, i) => {
+      const active = panels[i].id === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+    if (id === 'examples' && loaded === null) setExample(selected);
+    if (sync && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  }
+  nav.setAttribute('role','tablist');
+  tabs.forEach((tab,i) => {
+    tab.id = 'tab-' + ids[i];
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls', ids[i]);
+    panels[i].setAttribute('role','tabpanel');
+    panels[i].setAttribute('aria-labelledby',tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click', (event) => { if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); view(ids[i],true); });
+    tab.addEventListener('keydown',event => {
+      const next = ({ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1})[event.key];
+      if(next === undefined) return;
+      event.preventDefault(); view(ids[next],true); tabs[next].focus();
+    });
+  });
+  document.querySelector('#example-switch').hidden = false;
+  bench.hidden = false;
+  document.querySelectorAll('[data-example]').forEach(btn => btn.addEventListener('click',() => setExample(Number(btn.dataset.example))));
+  const grid = document.querySelector('#doc-grid');
+  const phone = document.querySelectorAll('button[data-phone]');
+  phone.forEach(btn => btn.addEventListener('click', () => {
+    grid.dataset.phone = btn.dataset.phone;
+    phone.forEach(choice => choice.setAttribute('aria-pressed',String(choice === btn)));
+  }));
+  const copy = document.querySelector('#copy-prompt');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const status = document.querySelector('#copy-status');
+      try {
+        await navigator.clipboard.writeText(document.querySelector('#ee-prompt').textContent.trim());
+        status.textContent = 'Copied.';
+      } catch {
+        status.textContent = 'Could not copy automatically. Select the prompt below and copy it.';
+      }
+    });
+  }
+  const restore = () => view(location.hash.slice(1), false);
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('popstate', restore);
+  restore();
+})();
+</script>
+</body>
+</html>
