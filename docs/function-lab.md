@@ -2,7 +2,9 @@
 
 Mobile-first, serverless, 15-minute adaptive quiz with unlimited retries during one session, cumulative skills radar, Boss Run unlock, wax-seal classroom grade, and teacher QR check-in. Designed for deployment on GitHub Pages.
 
-## Deploy in two minutes
+The live Math Materials library links to the existing student activity at **function-lab.html** and teacher scanner at **teacher.html**. The instructions below apply only if you host a standalone copy of the original game.
+
+## Deploy the standalone game
 
 1. Upload all files in this directory to your GitHub Pages repository root. **If upgrading, replace BOTH `index.html` and `teacher.html`: v2.5 uses the new `FL5` QR format.** Keep `README.md`, `LICENSES.md`, and `APACHE-2.0.txt` if you publish the whole package.
 2. In GitHub, enable **Settings > Pages > Deploy from branch > main > /(root)**, or keep your existing Pages configuration.
