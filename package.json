@@ -1,0 +1,11 @@
+{
+  "name": "math-materials",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build-library.mjs",
+    "test": "node --test scripts/test-library.mjs"
+  }
+}
