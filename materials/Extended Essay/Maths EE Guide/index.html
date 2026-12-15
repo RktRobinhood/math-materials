@@ -288,7 +288,8 @@ Ask how I’d tell if the approach works and what might make it fail. Don’t in
   addEventListener('hashchange',legacy);legacy();
   const compare=document.querySelector('#reviewer');
   const titles=['Antarctica’s coastline','Infinity and its paradoxes','Roof shapes and drainage'];
-  const docTabs=[...compare.querySelectorAll('[role=tab]')],pdf=compare.querySelector('#reader-preview');
+  const docTabs=[...compare.querySelectorAll('[role=tab]')],sheet=compare.querySelector('#reader-sheet');
+  let pdf=compare.querySelector('#reader-preview');
   let lastTrigger=null, currentCase=0;
   function openDocument(i,focus){
     const tab=docTabs[i];
@@ -297,8 +298,14 @@ Ask how I’d tell if the approach works and what might make it fail. Don’t in
     docTabs.forEach((el,j)=>{el.setAttribute('aria-selected',String(i===j));el.tabIndex=i===j?0:-1;});
     compare.querySelector('#reader-sheet').setAttribute('aria-labelledby',tab.id);
     compare.querySelector('#reader-open').href=candidates[i];
-    pdf.title=tab.textContent.trim()+' — '+titles[currentCase];
-    pdf.src=candidates[i]+'#navpanes=0&view=FitH';
+    const fresh=document.createElement('iframe');
+    fresh.id='reader-preview';
+    fresh.title=tab.textContent.trim()+' — '+titles[currentCase];
+    fresh.src=candidates[i]+'#navpanes=0&view=FitH';
+    sheet.setAttribute('aria-busy','true');
+    fresh.addEventListener('load',()=>{if(pdf===fresh)sheet.removeAttribute('aria-busy');},{once:true});
+    pdf.replaceWith(fresh);
+    pdf=fresh;
     if(focus)tab.focus();
   }
   docTabs.forEach((tab,i)=>{
@@ -315,7 +322,7 @@ Ask how I’d tell if the approach works and what might make it fail. Don’t in
     document.querySelector('#reader-title').textContent=titles[currentCase];
     compare.showModal();openDocument(0,true);
   }));
-  compare.addEventListener('close',()=>{pdf.removeAttribute('src');lastTrigger?.focus();});
+  compare.addEventListener('close',()=>{pdf.removeAttribute('src');sheet.removeAttribute('aria-busy');lastTrigger?.focus();});
   const copy=document.querySelector('#copy-prompt'),prompt=document.querySelector('#ee-prompt'),status=document.querySelector('#copy-status');
   copy.hidden=false;
   copy.addEventListener('click',async()=>{
